@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Produk Batubara: dari pembentukan, mutu, sampai produk hilir dan kode HS</title>
+  <meta name="description" content="Panduan interaktif untuk orang awam: batubara dari rawa purba, peringkat dan mutu, sampling dan uji laboratorium, pohon industri produk hilir, sampai analisis kode HS (BTKI 2022).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 40 L18 18 L36 9 L54 20 L57 42 L40 56 L18 54 Z' fill='%232b2e33'/%3E%3Cpath d='M18 18 L36 9 L34 28 Z' fill='%23555a62'/%3E%3Cpath d='M36 9 L54 20 L34 28 Z' fill='%23434850'/%3E%3Cpath d='M34 28 L57 42 L40 56 Z' fill='%231d1f23'/%3E%3Cpath d='M10 40 L34 28 L18 54 Z' fill='%23383c42'/%3E%3Cpath d='M30 50 C26 44 32 40 31 34 C37 38 40 44 36 50 Z' fill='%23f28a1e'/%3E%3Cpath d='M32 50 C30 47 33 45 33 42 C35 44 36 47 34 50 Z' fill='%23fbd34d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/shell.css?v=4">
+  <link rel="stylesheet" href="assets/css/bb.css?v=4">
+  <script>try{var t=localStorage.getItem("bb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="brand" href="#mulai" aria-label="Beranda">
+        <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M10 40 L18 18 L36 9 L54 20 L57 42 L40 56 L18 54 Z" fill="#2b2e33"/><path d="M18 18 L36 9 L34 28 Z" fill="#555a62"/><path d="M36 9 L54 20 L34 28 Z" fill="#434850"/><path d="M34 28 L57 42 L40 56 Z" fill="#1d1f23"/><path d="M10 40 L34 28 L18 54 Z" fill="#383c42"/><path d="M30 50 C26 44 32 40 31 34 C37 38 40 44 36 50 Z" fill="#f28a1e"/><path d="M32 50 C30 47 33 45 33 42 C35 44 36 47 34 50 Z" fill="#fbd34d"/></svg>
+        <span>Peta Produk Batubara</span>
+      </a>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="gSearch" placeholder="Cari produk, istilah, proses, kode HS…" autocomplete="off" aria-label="Cari di seluruh situs" aria-controls="gResults" aria-expanded="false">
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <div class="search-results" id="gResults" role="listbox" hidden></div>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Daftar bab"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ===================================================== MULAI -->
+      <section class="page" id="mulai" data-part="Overview" data-short="Starter guide">
+        <header class="page-head">
+          <p class="eyebrow">Panduan interaktif · batubara &amp; turunannya</p>
+          <h1>Dari rawa purba ke kokas, metanol, dan karbon aktif, beserta kode HS-nya</h1>
+          <p class="lead">Situs ini menjelaskan dengan bahasa sehari-hari bagaimana batubara terbentuk, bagaimana mutunya diukur, bagaimana diambil contohnya, lalu diolah menjadi kokas, ter, gas sintesis, pupuk, sampai elektroda grafit. Termasuk <b>cara menentukan kode HS</b> tiap produk dan kalkulator penentu subpos 27.01.</p>
+        </header>
+
+        <aside class="disclaimer callout" aria-label="Penafian">
+          <p class="disc-h"><b>Penafian</b></p>
+          <ul class="tight">
+            <li>Situs ini <b>materi edukasi</b>, bukan penetapan klasifikasi barang dan bukan nasihat hukum, kepabeanan, atau bisnis. Isinya pendapat penyusun dan tidak mewakili instansi mana pun.</li>
+            <li>Kode 8 digit dicocokkan dengan BTKI 2022; kode 4 atau 6 digit yang ditandai belum dicocokkan pada tingkat 8 digit. Untuk keperluan resmi, cocokkan dengan BTKI, teks peraturan yang berlaku, dan DJBC.</li>
+            <li>Disusun dengan bantuan AI dan perlu ditelaah sebelum digunakan. Keputusan berdasarkan isi situs ini menjadi tanggung jawab pengguna.</li>
+          </ul>
+        </aside>
+
+        <h2 class="h-sec">Tiga hal yang paling penting</h2>
+        <div class="key-grid bb-keys">
+          <div class="key-card"><span class="key-n">01</span><h3>Bentuk tidak mengubah pos</h3><p>Dicuci, dipecah, dihaluskan, dibuat slurry: tetap pos 27.01. Dibriket pun tetap 27.01, hanya pindah subpos ke 2701.20.</p></div>
+          <div class="key-card"><span class="key-n">02</span><h3>Subpos ditentukan angka lab</h3><p>Antrasit, bitumen, atau "lainnya" ditentukan zat terbang dan nilai kalori pada basis bebas mineral, bukan nama dagang seperti "steam coal".</p></div>
+          <div class="key-card warn"><span class="key-n">03</span><h3>Karbonisasi mengubah pos</h3><p>Batubara (27.01) dipanaskan tanpa udara menjadi kokas (27.04). Senyawa yang dimurnikan menjadi tunggal keluar ke Bab 29.</p></div>
+        </div>
+
+        <h2 class="h-sec">Alur belajar</h2>
+        <p class="small muted">Urutan di bawah sama dengan menu kiri. Bab yang sudah dibuka diberi tanda ✓.</p>
+        <div class="journey" id="journey"></div>
+
+        <h2 class="h-sec">Cara memakai situs ini</h2>
+        <ul class="tight">
+          <li><b>Istilah bisa disentuh.</b> Kata bergaris titik-titik, misalnya <span class="demo-term">zat terbang</span> atau <span class="demo-term">dmmf</span>, membuka kartu penjelasan. Istilah di dalam kartu bisa dibuka lagi.</li>
+          <li><b>Pencarian</b> (tekan <kbd>/</kbd>) mencari bab, produk, proses, istilah, dan kode HS sekaligus.</li>
+          <li><b>Kotak produk di pohon industri</b> bisa diklik untuk melihat uraian, proses pembuatnya, dan alasan kode HS.</li>
+          <li><b>Kalkulator subpos</b> menghitung zat terbang dmmf dan nilai kalori mmmf dari data CoA biasa.</li>
+        </ul>
+        <p class="side-stats small muted" id="homeStats"></p>
+      </section>
+
+      <!-- ===================================================== MIND MAP -->
+      <section class="page wide" id="mindmap" data-part="Overview" data-short="Peta pikiran" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Gambaran besar</p>
+          <h1>Peta pikiran batubara</h1>
+          <p class="lead">Seluruh isi situs dalam satu gambar: pembentukan, jenis, bentuk fisik, empat jalur hilir, dan dasar klasifikasi. Ketuk lingkaran untuk membuka atau menutup cabang; ketuk judul cabang untuk pindah ke babnya.</p>
+        </header>
+        <div class="mm-tools">
+          <div class="mm-actions">
+            <button class="btn small" type="button" id="mmOpen">Buka semua</button>
+            <button class="btn small" type="button" id="mmClose">Tutup semua</button>
+          </div>
+        </div>
+        <div class="card mm-box"><div class="mm-scroll" id="mmBox"></div></div>
+      </section>
+
+      <!-- ===================================================== PEMBENTUKAN -->
+      <section class="page" id="pembentukan" data-part="A · Mengenal batubara" data-short="Pembentukan &amp; peringkat" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Dari rawa purba menjadi batubara</h1>
+          <p class="lead">Batubara adalah batuan yang terbakar: sisa tumbuhan yang terkubur jutaan tahun, dipanaskan dan ditekan bumi, sampai kaya karbon. Makin lama dan makin dalam prosesnya, makin tinggi "peringkat"-nya.</p>
+          <ul class="tldr">
+            <li>Dua tahap: penggambutan (biokimia) lalu pembatubaraan (geokimia).</li>
+            <li>Deretnya: gambut → lignit → subbitumen → bitumen → antrasit. Makin tinggi peringkat, karbon dan nilai kalori naik; air dan zat terbang turun.</li>
+            <li>Batubara Indonesia umumnya berumur Tersier dan berperingkat rendah–menengah (lignit sampai bitumen).</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec"><span class="step-dot">1</span> Penggambutan: tumbuhan menjadi gambut</h2>
+        <p>Di rawa yang selalu tergenang, pohon dan semak yang mati tidak membusuk sempurna karena airnya miskin oksigen. Lapisan sisa tumbuhan menumpuk dan diurai sebagian oleh mikroba menjadi gambut: coklat, berserat, dan basah sekali. Inilah tahap <b>penggambutan</b>.</p>
+
+        <h2 class="h-sec"><span class="step-dot">2</span> Pembatubaraan: gambut menjadi batubara</h2>
+        <p>Gambut lalu tertimbun pasir dan lumpur. Makin dalam terkubur, suhu dan tekanan naik. Air dan gas (CO2, metana) terperas keluar, sementara karbon tertinggal. Proses geokimia ini disebut <b>pembatubaraan</b>. Tiga faktornya: <b>suhu</b>, <b>tekanan</b>, dan <b>waktu geologi</b>. Bila panas dan tekanan terus naik (metamorfosis lanjut), karbon bisa menjadi <a href="#klaster/karbon">grafit alam</a>.</p>
+
+        <h2 class="h-sec">Tangga peringkat</h2>
+        <p class="small muted">Geser pilihan untuk membandingkan sifat tiap peringkat. Angka adalah kisaran kasar untuk belajar; tiap sumber memberi batas sedikit berbeda.</p>
+        <div class="card" id="rankLadder"></div>
+
+        <h2 class="h-sec">Klasifikasi peringkat ASTM D388</h2>
+        <p>Standar ASTM D388 membagi batubara menurut karbon tetap (basis kering bebas mineral, dmmf) untuk peringkat tinggi dan nilai kalori (basis lembap bebas mineral, mmmf) untuk peringkat rendah. Batas nilai kalori di bawah dikonversi dari Btu/lb (1 Btu/lb = 0,5556 kkal/kg).</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Kelas</th><th>Kelompok</th><th>Karbon tetap dmmf</th><th>Zat terbang dmmf</th><th>Nilai kalori mmmf (kkal/kg)</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="3">Antrasitik</td><td>Meta-antrasit</td><td>≥ 98 %</td><td>≤ 2 %</td><td>—</td></tr>
+              <tr><td>Antrasit</td><td>92–98 %</td><td>2–8 %</td><td>—</td></tr>
+              <tr><td>Semi-antrasit</td><td>86–92 %</td><td>8–14 %</td><td>—</td></tr>
+              <tr><td rowspan="5">Bitumen</td><td>Volatil rendah</td><td>78–86 %</td><td>14–22 %</td><td>—</td></tr>
+              <tr><td>Volatil sedang</td><td>69–78 %</td><td>22–31 %</td><td>—</td></tr>
+              <tr><td>Volatil tinggi A</td><td>&lt; 69 %</td><td>&gt; 31 %</td><td>≥ 7.778</td></tr>
+              <tr><td>Volatil tinggi B</td><td>—</td><td>—</td><td>7.222–7.778</td></tr>
+              <tr><td>Volatil tinggi C</td><td>—</td><td>—</td><td>6.389–7.222 (atau 5.833–6.389 bila menggumpal)</td></tr>
+              <tr><td rowspan="3">Subbitumen</td><td>Subbitumen A</td><td>—</td><td>—</td><td>5.833–6.389 (tidak menggumpal)</td></tr>
+              <tr><td>Subbitumen B</td><td>—</td><td>—</td><td>5.278–5.833</td></tr>
+              <tr><td>Subbitumen C</td><td>—</td><td>—</td><td>4.611–5.278</td></tr>
+              <tr><td rowspan="2">Lignit</td><td>Lignit A</td><td>—</td><td>—</td><td>3.500–4.611</td></tr>
+              <tr><td>Lignit B</td><td>—</td><td>—</td><td>&lt; 3.500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <b>Perhatikan angka 5.833.</b> Batas nilai kalori batubara bitumen di Catatan Subpos 2 Bab 27 (5.833 kkal/kg, lembap bebas mineral) sama dengan 10.500 Btu/lb di ASTM D388. Bedanya, HS tidak memakai syarat "menggumpal". Jadi batubara yang secara ASTM disebut <b>subbitumen A</b> (5.833–6.389 kkal/kg mmmf) sudah memenuhi definisi "batu bara mengandung bitumen" untuk subpos 2701.12. Nama peringkat ASTM dan subpos HS tidak selalu sama.
+        </div>
+
+        <h2 class="h-sec">Batubara Indonesia</h2>
+        <p>Sebagian besar batubara Indonesia terbentuk pada zaman Tersier (sekitar 2,6–66 juta tahun lalu), jauh lebih muda dari batubara Karbon di Eropa atau Amerika. Karena itu peringkatnya umumnya lignit sampai subbitumen dengan kadar air tinggi, abu dan belerang relatif rendah. Cekungan utamanya di <b>Sumatera Selatan</b> serta <b>Kalimantan Timur dan Selatan</b>. Sebagian kecil yang terkena panas intrusi batuan beku menjadi bitumen bahkan antrasit setempat.</p>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq">
+          <details><summary>Kenapa batubara muda banyak airnya?</summary><p>Pori-pori batubara peringkat rendah masih besar dan banyak gugus oksigen yang suka air. Saat pembatubaraan berlanjut, pori menyempit dan gugus itu lepas, sehingga air yang bisa ditampung makin sedikit.</p></details>
+          <details><summary>Apakah gambut sudah batubara?</summary><p>Belum. Gambut adalah tahap awal. Dalam HS pun gambut punya pos sendiri (27.03), lignit pos 27.02, dan batubara pos 27.01.</p></details>
+          <details><summary>Apa itu jet?</summary><p>Jet adalah varietas lignit yang sangat padat dan bisa dipoles untuk perhiasan. Walau secara geologi lignit, pos 27.02 mengecualikannya; jet masuk pos 25.30.</p></details>
+        </div>
+      </section>
+
+      <!-- ===================================================== MUTU -->
+      <section class="page" id="mutu" data-part="A · Mengenal batubara" data-short="Komponen &amp; mutu" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Apa saja isi sebongkah batubara</h1>
+          <p class="lead">Batubara bukan karbon murni. Di dalamnya ada air, mineral yang menjadi abu, zat yang menguap saat dipanaskan, dan karbon yang tertinggal. Mutu batubara adalah perbandingan keempatnya, ditambah nilai kalori dan belerang.</p>
+          <ul class="tldr">
+            <li>Analisis proksimat: air, abu, zat terbang, karbon tetap. Jumlahnya selalu 100 %.</li>
+            <li>Angka yang sama bisa dinyatakan dalam basis berbeda (ar, adb, db, daf, dmmf). Selalu cek basisnya.</li>
+            <li>Catatan Subpos Bab 27 memakai basis bebas mineral: dmmf untuk zat terbang, mmmf untuk nilai kalori.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Empat komponen proksimat</h2>
+        <div class="why-grid bb-four">
+          <div class="card"><h3 class="h-card">Air</h3><p>Air bebas menempel di permukaan dan hilang bila diangin-anginkan; air lembab tertahan di pori dan baru keluar pada 105–110 °C. Kadar air total = keduanya. Air menurunkan nilai kalori dan menambah ongkos angkut.</p></div>
+          <div class="card"><h3 class="h-card">Abu</h3><p>Sisa yang tidak terbakar. Berasal dari mineral bawaan tumbuhan (inherent) dan dari batuan atap, lantai, atau sisipan lapisan yang ikut tertambang (extraneous). Abu tinggi berarti kalori rendah dan risiko kerak di boiler.</p></div>
+          <div class="card"><h3 class="h-card">Zat terbang</h3><p>Gas mudah terbakar (H2, CO, CH4, uap ter) yang keluar saat dipanaskan tanpa udara. Zat terbang tinggi membuat batubara mudah menyala. Parameter kunci pembeda antrasit.</p></div>
+          <div class="card"><h3 class="h-card">Karbon tetap</h3><p>Karbon padat yang tersisa setelah zat terbang keluar. Tidak diukur langsung, tetapi dihitung: 100 − (air + abu + zat terbang). Makin tinggi peringkat, makin besar.</p></div>
+        </div>
+
+        <h2 class="h-sec">Basis analisis: angka yang sama, wadah berbeda</h2>
+        <p>Bayangkan menimbang isi koper. "As received" menimbang koper lengkap dengan semua air. "Air dried" setelah koper diangin-anginkan. "Dry" tanpa air sama sekali. "Dry ash free" juga tanpa abu, tinggal bagian organiknya. Karena penyebutnya berbeda, persentase yang sama bisa berubah jauh. Pilih basis di bawah untuk melihat bagian mana yang dihitung.</p>
+        <div class="card" id="basisViz"></div>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Basis</th><th>Singkatan</th><th>Yang dihitung</th><th>Dipakai untuk</th></tr></thead>
+            <tbody>
+              <tr><td>As received</td><td class="mono">ar</td><td>Semua: air total, abu, VM, FC</td><td>Kontrak dagang (GAR, NAR), harga</td></tr>
+              <tr><td>Air dried basis</td><td class="mono">adb</td><td>Air lembab, abu, VM, FC</td><td>Hasil laboratorium (sampel analisis)</td></tr>
+              <tr><td>Dry basis</td><td class="mono">db</td><td>Abu, VM, FC</td><td>Membandingkan tanpa pengaruh air</td></tr>
+              <tr><td>Dry ash free</td><td class="mono">daf</td><td>VM, FC</td><td>Sifat bagian organik</td></tr>
+              <tr><td>Dry mineral matter free</td><td class="mono">dmmf</td><td>Bagian organik, bahan mineral dikeluarkan</td><td>Peringkat ASTM; zat terbang di Catatan Subpos Bab 27</td></tr>
+              <tr><td>Moist mineral matter free</td><td class="mono">mmmf</td><td>Bagian organik + air bawaan</td><td>Nilai kalori di Catatan Subpos 2 Bab 27</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout soft"><b>Abu bukan bahan mineral.</b> Saat dibakar, mineral seperti lempung kehilangan air kristal dan pirit berubah menjadi oksida besi, sehingga berat abu lebih kecil dari bahan mineral aslinya. Rumus Parr memperkirakan: bahan mineral ≈ 1,08 × abu + 0,55 × belerang. Hitungan lengkapnya ada di <a href="#subpos">Kalkulator subpos</a> dan <a href="#konversi">Konversi basis</a>.</div>
+
+        <h2 class="h-sec">Parameter mutu lain</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Parameter</th><th>Artinya</th><th>Penting bagi</th></tr></thead>
+            <tbody>
+              <tr><td>Nilai kalori (GCV, NCV)</td><td>Panas per kilogram</td><td>Harga, efisiensi PLTU, subpos HS</td></tr>
+              <tr><td>Belerang total</td><td>Belerang organik, pirit, sulfat</td><td>Emisi SO2, korosi, mutu kokas</td></tr>
+              <tr><td>HGI</td><td>Kemudahan digiling</td><td>Mill PLTU, PCI</td></tr>
+              <tr><td>Suhu leleh abu</td><td>Kapan abu melunak</td><td>Kerak (slagging) di boiler</td></tr>
+              <tr><td>CSN, fluiditas, dilatasi</td><td>Daya kokas</td><td>Coking coal (2701.12.10)</td></tr>
+              <tr><td>Ukuran butir</td><td>Distribusi dan top size</td><td>Penanganan, spesifikasi kontrak</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq">
+          <details><summary>Kenapa kontrak memakai GAR, sedangkan lab melaporkan adb?</summary><p>Pembeli membayar batubara apa adanya saat diterima (as received), termasuk airnya. Laboratorium menguji sampel yang sudah dikeringkan udara agar stabil, lalu hasilnya dikonversi ke ar dengan kadar air total.</p></details>
+          <details><summary>Kenapa HS memakai basis bebas mineral?</summary><p>Agar batubara dinilai dari bagian organiknya. Batubara yang kotor (abu tinggi) tidak boleh "turun peringkat" hanya karena tercampur batuan; begitu pula batubara bersih tidak "naik" karena dicuci.</p></details>
+        </div>
+      </section>
+
+      <!-- ===================================================== JENIS DAGANG -->
+      <section class="page" id="jenis" data-part="A · Mengenal batubara" data-short="Termal vs metalurgi" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Batubara termal, metalurgi, dan nama dagang lainnya</h1>
+          <p class="lead">Di pasar, batubara diberi nama menurut pemakaiannya: termal untuk dibakar, metalurgi untuk membuat baja. Nama ini praktis untuk dagang, tetapi tidak menentukan subpos HS.</p>
+          <ul class="tldr">
+            <li>Termal (steam coal): untuk PLTU dan semen. Yang dicari nilai kalori, abu, belerang.</li>
+            <li>Metalurgi: coking coal (dibuat kokas) dan PCI (disemburkan ke tanur tinggi).</li>
+            <li>Kode HS mengikuti hasil analisis: VM, nilai kalori, dan daya kokas.</li>
+          </ul>
+        </header>
+
+        <div class="two-col">
+          <div class="card"><h3 class="h-card">Batubara termal</h3><p>Dibakar untuk diambil panasnya: PLTU, pabrik semen, smelter, industri tekstil dan kertas. Spesifikasi kontrak biasanya GAR atau NAR, kadar air total, abu, belerang, HGI, dan ukuran. Secara HS bisa jatuh ke 2701.12.90 (bitumen) atau 2701.19.00 (lainnya) tergantung nilai kalori mmmf.</p></div>
+          <div class="card"><h3 class="h-card">Batubara metalurgi</h3><p><b>Coking coal</b> dipanaskan di oven menjadi kokas, dinilai dari CSN, fluiditas, dilatasi, reflektansi vitrinit, CSR kokasnya. <b>PCI</b> tidak perlu daya kokas, cukup karbon tinggi dan abu rendah. Coking coal → 2701.12.10; PCI umumnya 2701.12.90 atau antrasit 2701.11.00.</p></div>
+        </div>
+
+        <h2 class="h-sec">Kenapa nama dagang tidak cukup</h2>
+        <p>Penjual bisa menyebut barang "steam coal", "low rank coal", atau "semi-soft coking coal". Nama itu bukan teks pos atau catatan HS. KUMHS 1 dan 6 meminta klasifikasi berdasarkan teks pos, catatan bab, dan catatan subpos. Untuk batubara, catatan subpos memberi kriteria angka. Jadi yang dicocokkan adalah <b>CoA</b> (sertifikat analisis), bukan nama di invoice.</p>
+        <div class="callout"><b>Prinsip:</b> klasifikasi mengikuti barang, bukan perizinan. Izin ekspor, HBA, atau kategori dalam peraturan lain bisa memakai istilah berbeda; itu tidak mengubah kode HS barangnya.</div>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq">
+          <details><summary>Apakah "semi-soft coking coal" pasti 2701.12.10?</summary><p>Tidak otomatis. Perlu dibuktikan barang itu batubara bitumen (VM dan nilai kalori) dan punya kemampuan mengokas yang berarti. Bila daya kokasnya lemah dan dipakai sebagai batubara termal, bisa jatuh ke 2701.12.90.</p></details>
+          <details><summary>Batubara "low rank" Kalimantan masuk lignit?</summary><p>Belum tentu. Banyak "low rank coal" Indonesia secara analisis adalah subbitumen (2701.19.00) atau bahkan memenuhi definisi bitumen. Lignit (27.02) perlu dibuktikan dengan peringkatnya.</p></details>
+        </div>
+      </section>
+
+      <!-- ===================================================== POHON -->
+      <section class="page wide" id="pohon" data-part="B · Pengolahan &amp; produk" data-short="Pohon industri" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Pohon industri batubara</h1>
+          <p class="lead">Lima klaster produk, dari batubara mentah sampai elektroda grafit. Pilih klaster untuk melihat bagannya: kotak berwarna adalah produk (klik untuk detail), kotak putih bergaris adalah proses, kotak abu-abu adalah bahan dari klaster lain.</p>
+        </header>
+        <div class="clu-grid bb-clu" id="cluGrid"></div>
+        <div id="cluBagan" class="bb-bagan-wrap"></div>
+      </section>
+
+      <!-- ===================================================== PROSES -->
+      <section class="page wide" id="proses" data-part="B · Pengolahan &amp; produk" data-short="Katalog proses" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Katalog proses</h1>
+          <p class="lead">Setiap proses di pohon industri: apa yang terjadi, suhunya, kenapa dilakukan, dan apakah kode HS berubah sesudahnya.</p>
+          <ul class="tldr">
+            <li>Proses fisik (cuci, giling, briket, slurry) tidak memindah pos.</li>
+            <li>Proses termal (karbonisasi, gasifikasi) dan kimia (sintesis, pemurnian) hampir selalu memindah pos, bahkan bab.</li>
+          </ul>
+        </header>
+        <div class="field bb-filter"><label for="procQ">Saring proses</label><input id="procQ" type="search" placeholder="mis. gasifikasi, kokas, pemurnian…"></div>
+        <div class="bb-proc-grid" id="procGrid"></div>
+      </section>
+
+      <!-- ===================================================== HS DASAR -->
+      <section class="page" id="hs" data-part="C · Kode HS" data-short="Dasar HS Bab 27" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Membaca kode HS batubara</h1>
+          <p class="lead">Kode HS adalah "alamat" barang di daftar tarif. Untuk batubara, alamatnya hampir selalu di Bab 27, tetapi turunan kimianya menyebar ke Bab 28, 29, 31, 38, sampai 85.</p>
+          <ul class="tldr">
+            <li>Dibaca seperti alamat: Bab → Pos → Subpos → Pos tarif.</li>
+            <li>Dipilih dengan KUMHS, dimulai dari teks pos dan catatan (KUMHS 1), lalu catatan subpos (KUMHS 6).</li>
+            <li>Bab 27 punya catatan yang sangat menentukan: senyawa murni keluar, dan definisi antrasit serta bitumen memakai angka.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Membaca kode seperti alamat</h2>
+        <div class="card bb-anat" id="anatomy"></div>
+
+        <h2 class="h-sec">Catatan Bab 27 yang paling sering dipakai</h2>
+        <ol class="rules">
+          <li><span class="rule-n">C1</span><div><b>Catatan 1 Bab 27</b>: bab ini tidak mencakup senyawa organik tunggal yang terdefinisi secara kimia, kecuali metana dan propana murni. Akibatnya benzena, toluena, naftalena, fenol murni pindah ke Bab 29.</div></li>
+          <li><span class="rule-n">C2</span><div><b>Catatan 2 Bab 27</b>: "minyak petroleum dan minyak dari mineral mengandung bitumen" di pos 27.10 mencakup minyak serupa yang konstituen non-aromatiknya lebih banyak dari aromatiknya, bagaimanapun cara memperolehnya. Ini yang membagi minyak hasil pencairan batubara antara 27.10 dan 27.07.</div></li>
+          <li><span class="rule-n">S1</span><div><b>Catatan Subpos 1</b>: antrasit (2701.11) = batubara dengan zat terbang tidak melebihi 14 % (bebas mineral, kering).</div></li>
+          <li><span class="rule-n">S2</span><div><b>Catatan Subpos 2</b>: batubara mengandung bitumen (2701.12) = zat terbang melebihi 14 % (bebas mineral, kering) <i>dan</i> nilai kalori sama dengan atau lebih dari 5.833 kkal/kg (bebas mineral, lembap).</div></li>
+          <li><span class="rule-n">S3</span><div><b>Catatan Subpos 3</b>: benzol, toluol, xilol, dan naftalena di 2707.10–2707.40 berlaku untuk produk yang mengandung lebih dari 50 % berat benzena, toluena, xilena, atau naftalena.</div></li>
+        </ol>
+
+        <h2 class="h-sec">Empat prinsip praktis</h2>
+        <div class="key-grid bb-keys">
+          <div class="key-card"><span class="key-n">P1</span><h3>Serbuk tidak mengubah pos</h3><p>EN 27.01: dihaluskan maupun tidak. Subpos serbuk mengikuti jenis batubara asalnya.</p></div>
+          <div class="key-card"><span class="key-n">P2</span><h3>Subpos dari CoA</h3><p>VM dmmf dan nilai kalori mmmf dihitung dari hasil lab, bukan dari nama dagang.</p></div>
+          <div class="key-card"><span class="key-n">P3</span><h3>Karbonisasi memindah pos</h3><p>27.01 → 27.04. Kecuali karbonisasi ringan briket agar tidak berasap (tetap 27.01).</p></div>
+          <div class="key-card"><span class="key-n">P4</span><h3>Barang, bukan izin</h3><p>Klasifikasi mengikuti sifat barang, bukan kategori izin atau dokumen dagang.</p></div>
+        </div>
+
+        <h2 class="h-sec">Enam aturan KUMHS, versi singkat</h2>
+        <ol class="tight">
+          <li><b>KUMHS 1</b>: klasifikasi ditentukan teks pos dan catatan bagian/bab. Judul bab hanya petunjuk.</li>
+          <li><b>KUMHS 2</b>: (a) barang belum lengkap atau terurai yang sudah berkarakter barang jadi; (b) campuran dan barang gabungan dirujuk ke aturan 3.</li>
+          <li><b>KUMHS 3</b>: bila dua pos mungkin: (a) uraian paling spesifik, (b) karakter utama, (c) pos dengan nomor terakhir.</li>
+          <li><b>KUMHS 4</b>: barang yang tidak tercakup pos mana pun → pos untuk barang paling mirip.</li>
+          <li><b>KUMHS 5</b>: kemasan dan wadah.</li>
+          <li><b>KUMHS 6</b>: pemilihan subpos memakai teks subpos dan catatan subpos, dengan aturan yang sama, hanya antar subpos setingkat.</li>
+        </ol>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq">
+          <details><summary>Kenapa coking coal punya 8 digit sendiri tetapi tidak 6 digit?</summary><p>HS internasional (6 digit) hanya membedakan antrasit, bitumen, dan lainnya. Pemisahan coking coal (2701.12.10) adalah perincian ASEAN di tingkat 8 digit (AHTN) dengan penjelasan di SEN AHTN.</p></details>
+          <details><summary>Briket yang dikarbonisasi masuk kokas?</summary><p>Tergantung tujuannya. EN 27.01 menyebut briket yang dikarbonisasi agar tidak berasap tetap pos 27.01. Kokas adalah residu karbonisasi penuh yang sifatnya sudah berubah: berpori, zat terbang sangat rendah.</p></details>
+        </div>
+      </section>
+
+      <!-- ===================================================== SUBPOS -->
+      <section class="page wide" id="subpos" data-part="C · Kode HS" data-short="Kalkulator subpos 27.01" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kalkulator penentu subpos batubara</h1>
+          <p class="lead">Masukkan data CoA biasa (basis adb). Kalkulator menghitung zat terbang pada basis kering bebas mineral (dmmf) dan nilai kalori pada basis lembap bebas mineral (mmmf) dengan rumus Parr (ASTM D388), lalu menelusuri Catatan Subpos Bab 27.</p>
+          <ul class="tldr">
+            <li>VM dmmf ≤ 14 % → antrasit 2701.11.00.</li>
+            <li>VM dmmf &gt; 14 % dan nilai kalori mmmf ≥ 5.833 kkal/kg → bitumen 2701.12 (coking coal .10, lainnya .90).</li>
+            <li>Selain itu → batubara lainnya 2701.19.00. Briket dan ovoid → 2701.20.00.</li>
+          </ul>
+        </header>
+
+        <div class="bb-calc">
+          <form class="card bb-calc-in" id="cfForm" autocomplete="off">
+            <h3 class="h-card">Data barang</h3>
+            <div class="field"><label>Contoh cepat</label>
+              <div class="seg" id="cfPresets"></div>
+            </div>
+            <div class="field"><label for="cfJenis">Barang ini</label>
+              <select id="cfJenis">
+                <option value="bb">Batubara (bukan lignit, bukan gambut)</option>
+                <option value="lig">Lignit (sudah dibuktikan peringkatnya)</option>
+                <option value="gam">Gambut</option>
+                <option value="kok">Sudah dikarbonisasi penuh (kokas/semikokas)</option>
+              </select>
+            </div>
+            <div class="field"><label for="cfBentuk">Bentuk</label>
+              <select id="cfBentuk">
+                <option value="lepas">Bongkah, butiran, serbuk, atau slurry (tidak diaglomerasi)</option>
+                <option value="agl">Briket, ovoid, atau diaglomerasi lainnya</option>
+              </select>
+            </div>
+            <div class="bb-num-grid">
+              <label>Air lembab, IM <small>% adb</small><input type="number" step="0.01" id="cfM" value="15"></label>
+              <label>Abu <small>% adb</small><input type="number" step="0.01" id="cfA" value="5"></label>
+              <label>Zat terbang, VM <small>% adb</small><input type="number" step="0.01" id="cfV" value="40"></label>
+              <label>Belerang total <small>% adb</small><input type="number" step="0.01" id="cfS" value="0.3"></label>
+              <label>Nilai kalori kotor <small>kkal/kg adb</small><input type="number" step="1" id="cfQ" value="5400"></label>
+              <label>Air lapisan (opsional) <small>% bed/equilibrium</small><input type="number" step="0.01" id="cfMb" placeholder="= IM"></label>
+            </div>
+            <div class="field"><label for="cfKokas">Kemampuan mengokas</label>
+              <select id="cfKokas">
+                <option value="tidak">Tidak ada / tidak diklaim</option>
+                <option value="ya">Ada (dibuktikan CSN, fluiditas, dilatasi, dll.)</option>
+              </select>
+            </div>
+            <p class="small muted">Air lapisan dipakai untuk basis "lembap". Bila kosong, dipakai IM (pendekatan; air lapisan biasanya sedikit lebih tinggi dari IM sehingga hasil mmmf bisa sedikit lebih tinggi).</p>
+          </form>
+          <div class="card bb-calc-out" id="cfOut" aria-live="polite"></div>
+        </div>
+
+        <details class="more">
+          <summary>Rumus yang dipakai</summary>
+          <div class="formula">
+            FC<sub>adb</sub> = 100 − (IM + Abu + VM)<br>
+            FC<sub>dmmf</sub> = (FC − 0,15·S) ÷ [100 − (M + 1,08·A + 0,55·S)] × 100<br>
+            VM<sub>dmmf</sub> = 100 − FC<sub>dmmf</sub><br>
+            Q<sub>mmmf</sub> = (Q − 27,78·S) ÷ [100 − (1,08·A + 0,55·S)] × 100 <span class="muted">(Q, A, S pada basis lembap; 27,78 kkal/kg = 50 Btu/lb)</span><br>
+            <span class="muted">Sumber: rumus Parr dalam ASTM D388. Bahan mineral diperkirakan 1,08·A + 0,55·S.</span>
+          </div>
+        </details>
+        <div class="callout">
+          <b>Batas alat ini.</b> Rumus Parr adalah perkiraan bahan mineral. Untuk batubara dengan abu sangat tinggi atau mineral karbonat banyak, hasilnya bisa meleset. Pembeda batubara dan lignit tidak diberi angka oleh Catatan Bab 27; kalkulator hanya menampilkan peringkat ASTM D388 sebagai petunjuk. Hasilnya bahan diskusi, bukan penetapan.
+        </div>
+      </section>
+
+      <!-- ===================================================== KAMUS -->
+      <section class="page wide" id="kamus" data-part="C · Kode HS" data-short="Kamus HS" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kamus HS produk batubara</h1>
+          <p class="lead">Semua pos dan pos tarif yang muncul di situs ini, disusun bertingkat. Pilih kode untuk melihat uraiannya dan produk batubara yang masuk ke sana.</p>
+        </header>
+        <div class="field bb-filter"><label for="kamusQ">Cari kode atau uraian</label><input id="kamusQ" type="search" placeholder="mis. 2701, kokas, pek…"></div>
+        <div class="kamus-grid">
+          <div class="card ktree" id="kTree"></div>
+          <div class="card kcard" id="kCard"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== TABEL -->
+      <section class="page wide" id="tabel" data-part="C · Kode HS" data-short="Tabel produk → HS" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Tabel produk → kode HS</h1>
+          <p class="lead">Seluruh produk dalam satu tabel. Saring per klaster, cari nama, atau urutkan menurut kode. Klik nama produk untuk detail.</p>
+        </header>
+        <div class="table-tools bb-tools">
+          <div class="seg" id="tabSeg"></div>
+          <input id="tabQ" type="search" placeholder="Cari produk atau kode…" aria-label="Cari di tabel">
+        </div>
+        <div class="table-wrap plain"><table class="simple-table bb-table" id="tabT"></table></div>
+        <p class="small muted">Tanda <span class="bb-unv">6d</span> = kode 4 atau 6 digit, belum dicocokkan pada tingkat 8 digit.</p>
+      </section>
+
+      <!-- ===================================================== SAMPLING -->
+      <section class="page" id="sampling" data-part="D · Sampling &amp; pengujian" data-short="Sampling batubara" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Mengambil contoh batubara yang mewakili</h1>
+          <p class="lead">Ribuan ton batubara di tongkang akhirnya diwakili beberapa gram serbuk di laboratorium. Kalau contohnya keliru, hasil uji yang paling teliti pun keliru. Karena itu sampling adalah bagian terpenting dari penentuan mutu, dan juga kode HS.</p>
+          <ul class="tldr">
+            <li>Kesalahan terbesar biasanya terjadi di tahap pengambilan inkremen pertama, bukan di laboratorium.</li>
+            <li>Batubara curah bisa diambil saat diam (stockpile, tongkang, palka, truk) atau saat bergerak (belt conveyor, saat dimuat).</li>
+            <li>Acuan: PER-24/BC/2024, ASTM D2234/D7430/D6883/D2013, ISO 13909/18283, SNI 8438-2017.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Kenapa sampling paling menentukan</h2>
+        <p>Batubara tidak seragam: bongkah besar dan serbuk halus punya abu dan air berbeda, dan partikel cenderung memisah saat ditumpuk atau diangkut (segregasi). Pierre Gy, perintis teori sampling, menunjukkan bahwa penyimpangan di tahap pengambilan pertama bisa jauh melampaui kesalahan analisis laboratorium. Dalam praktik, lebih dari separuh keandalan hasil uji ditentukan oleh benar-tidaknya sampling.</p>
+        <figure class="card bb-targets">
+          <svg viewBox="0 0 600 190" role="img" aria-label="Tiga sasaran: tidak presisi dan tidak akurat, presisi tetapi bias, presisi dan akurat">
+            <g font-size="13" text-anchor="middle" fill="currentColor">
+              <g transform="translate(100,85)"><circle r="60" fill="none" stroke="currentColor" opacity=".25"/><circle r="38" fill="none" stroke="currentColor" opacity=".25"/><circle r="16" fill="none" stroke="currentColor" opacity=".25"/>
+                <circle cx="-30" cy="-25" r="5" class="bb-dot"/><circle cx="35" cy="10" r="5" class="bb-dot"/><circle cx="-10" cy="40" r="5" class="bb-dot"/><circle cx="20" cy="-40" r="5" class="bb-dot"/><circle cx="-45" cy="15" r="5" class="bb-dot"/>
+                <text y="90">Tidak presisi, tidak akurat</text></g>
+              <g transform="translate(300,85)"><circle r="60" fill="none" stroke="currentColor" opacity=".25"/><circle r="38" fill="none" stroke="currentColor" opacity=".25"/><circle r="16" fill="none" stroke="currentColor" opacity=".25"/>
+                <circle cx="30" cy="-28" r="5" class="bb-dot"/><circle cx="38" cy="-22" r="5" class="bb-dot"/><circle cx="33" cy="-34" r="5" class="bb-dot"/><circle cx="25" cy="-24" r="5" class="bb-dot"/><circle cx="40" cy="-30" r="5" class="bb-dot"/>
+                <text y="90">Presisi tetapi bias</text></g>
+              <g transform="translate(500,85)"><circle r="60" fill="none" stroke="currentColor" opacity=".25"/><circle r="38" fill="none" stroke="currentColor" opacity=".25"/><circle r="16" fill="none" stroke="currentColor" opacity=".25"/>
+                <circle cx="-4" cy="3" r="5" class="bb-dot"/><circle cx="5" cy="-4" r="5" class="bb-dot"/><circle cx="2" cy="6" r="5" class="bb-dot"/><circle cx="-6" cy="-5" r="5" class="bb-dot"/><circle cx="7" cy="4" r="5" class="bb-dot"/>
+                <text y="90">Presisi dan akurat</text></g>
+            </g>
+          </svg>
+          <figcaption class="small muted">Presisi = hasil berulang mirip satu sama lain. Bias = hasil konsisten menyimpang ke satu arah. Sampling yang salah sering menghasilkan bias: hasilnya rapi tetapi keliru.</figcaption>
+        </figure>
+
+        <h2 class="h-sec">Istilah dasar</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <tbody>
+              <tr><td><b>Lot</b></td><td>Sejumlah batubara yang diperlakukan sebagai satu kesatuan dan mutunya ingin diketahui, mis. satu tongkang.</td></tr>
+              <tr><td><b>Inkremen</b></td><td>Batubara yang diambil dalam satu kali operasi alat sampling.</td></tr>
+              <tr><td><b>Gross sample</b></td><td>Gabungan semua inkremen dari satu lot, sebelum dikurangi atau dibagi.</td></tr>
+              <tr><td><b>Top size</b></td><td>Ukuran ayakan yang diloloskan 95 % massa; menentukan massa minimum sampel.</td></tr>
+              <tr><td><b>Segregasi</b></td><td>Pemisahan partikel karena beda ukuran, densitas, atau kadar air.</td></tr>
+              <tr><td><b>Time-basis / mass-basis</b></td><td>Inkremen diambil dengan selang waktu sama, atau selang massa sama.</td></tr>
+              <tr><td><b>Probability sample</b></td><td>Setiap bagian lot punya peluang terambil. Lawannya judgement sampling (dipilih berdasarkan pengamatan petugas), yang rawan bias.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec">Jenis sampling</h2>
+        <div class="bb-sm-tree" aria-label="Bagan jenis sampling">
+          <div class="bb-sm-node root">Sampling batubara</div>
+          <div class="bb-sm-row">
+            <div class="bb-sm-col"><div class="bb-sm-node">In situ (coal in bed)</div><p class="small muted">Dari lapisan di tambang: channel sampling, inti bor.</p></div>
+            <div class="bb-sm-col"><div class="bb-sm-node">Curah (coal in bulk)</div>
+              <div class="bb-sm-row">
+                <div class="bb-sm-col"><div class="bb-sm-node sub">Diam (stationary)</div><p class="small muted">Stockpile, palka kapal, tongkang, truk, gerbong. Alat: auger (lebih mewakili), sekop/scoop.</p></div>
+                <div class="bb-sm-col"><div class="bb-sm-node sub">Bergerak (moving)</div><p class="small muted">Belt conveyor, saat dimuat ke truk atau kapal. Alat mekanis: cross-belt, falling-stream (bucket/diverter cutter); manual: sekop, ladle.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="callout soft">Sampling dari aliran bergerak dengan pemotong yang memotong seluruh aliran (mekanis) adalah cara paling mewakili. Sampling dari tumpukan diam hanya menjangkau permukaan atau titik bor, sehingga lebih rawan bias.</div>
+
+        <h2 class="h-sec">Dari tongkang ke laboratorium</h2>
+        <ol class="stations bb-steps">
+          <li class="station"><div class="st-rail"><span class="st-n">1</span></div><div class="st-body"><h3>Inkremen → gross sample</h3><p>Inkremen diambil merata di seluruh lot sesuai jumlah minimum menurut standar, lalu digabung.</p></div></li>
+          <li class="station"><div class="st-rail"><span class="st-n">2</span></div><div class="st-body"><h3>Sampel kadar air total</h3><p>Sebagian dipisahkan dan disimpan kedap udara untuk uji TM, sebelum ada pengeringan.</p></div></li>
+          <li class="station"><div class="st-rail"><span class="st-n">3</span></div><div class="st-body"><h3>Pengeringan udara &amp; peremukan</h3><p>Dikeringkan di udara/oven suhu rendah, diremuk (jaw crusher) sampai ±2,36 mm (8 mesh), dibagi dengan riffle.</p></div></li>
+          <li class="station"><div class="st-rail"><span class="st-n">4</span></div><div class="st-body"><h3>Penggilingan</h3><p>Digiling (mill) sampai lolos 250 µm (60 mesh ASTM / 65 mesh ISO): ini sampel analisis umum.</p></div></li>
+          <li class="station"><div class="st-rail"><span class="st-n">5</span></div><div class="st-body"><h3>Analisis</h3><p>Proksimat, nilai kalori, belerang, ultimat, dan uji khusus lainnya. Hasil dilaporkan sebagai CoA.</p></div></li>
+        </ol>
+
+        <h2 class="h-sec">Prinsip pengambilan contoh barang (PER-24/BC/2024)</h2>
+        <ul class="tight">
+          <li>Keselamatan dan kesehatan kerja (K3): APD, tidak makan-minum-merokok, waspada debu dan swabakar.</li>
+          <li>Keterwakilan barang secara menyeluruh.</li>
+          <li>Kecukupan jumlah contoh untuk pengujian laboratoris.</li>
+          <li>Kondisi cuaca dan lingkungan yang memungkinkan.</li>
+          <li>Sebelum: teliti dokumen dan instruksi pemeriksaan, cocokkan dengan barang. Sesudah: wadah sesuai, berlabel, bersegel, segera dikirim.</li>
+        </ul>
+
+        <h2 class="h-sec">Standar acuan</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Standar</th><th>Isi</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">ASTM D2234</td><td>Pengambilan gross sample batubara</td></tr>
+              <tr><td class="mono">ASTM D7430</td><td>Sampling mekanis batubara</td></tr>
+              <tr><td class="mono">ASTM D6883</td><td>Sampling manual batubara diam (gerbong, tongkang, truk, stockpile)</td></tr>
+              <tr><td class="mono">ASTM D2013</td><td>Preparasi sampel untuk analisis</td></tr>
+              <tr><td class="mono">ISO 13909</td><td>Hard coal &amp; coke: sampling mekanis</td></tr>
+              <tr><td class="mono">ISO 18283</td><td>Hard coal &amp; coke: sampling manual</td></tr>
+              <tr><td class="mono">SNI 8438:2017</td><td>Pengambilan contoh batubara secara mekanis</td></tr>
+              <tr><td class="mono">SNI 13-3397-1994</td><td>Pengambilan contoh batubara dari kapal laut dan tongkang</td></tr>
+              <tr><td class="mono">PER-24/BC/2024</td><td>Petunjuk teknis pengambilan contoh barang</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================== UJI LAB -->
+      <section class="page wide" id="ujilab" data-part="D · Sampling &amp; pengujian" data-short="Uji laboratorium" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Uji laboratorium batubara dan kokas</h1>
+          <p class="lead">Daftar uji yang umum, metode standarnya (ASTM dan ISO), satuan dan basisnya, serta kenapa angka itu penting. Uji yang dipakai Catatan Subpos Bab 27 ditandai.</p>
+        </header>
+        <div class="two-col bb-lab-head">
+          <div class="card"><h3 class="h-card">Alat inti</h3><p class="small">Crusher dan splitter (preparasi) · neraca analitik 0,1 mg · oven pengering · ball mill dan sieve shaker · muffle furnace (abu) · furnace zat terbang dengan cawan bertutup · bom kalorimeter · analisator belerang dan CHN.</p></div>
+          <div class="card"><h3 class="h-card">Contoh prinsip uji</h3><p class="small"><b>Abu</b>: sampel dibakar sempurna di muffle furnace, sisa ditimbang: abu % = (m3 − m1)/(m2 − m1) × 100. <b>Zat terbang</b>: sampel dipanaskan tanpa oksidasi di cawan tertutup pada ±950 °C selama 7 menit, kehilangan berat dikoreksi kadar air.</p></div>
+        </div>
+        <div class="table-tools bb-tools"><input id="labQ" type="search" placeholder="Saring uji, mis. kalori, D3175, kokas…" aria-label="Saring uji"></div>
+        <div class="table-wrap plain"><table class="simple-table" id="labT"></table></div>
+        <div class="callout soft">Nomor standar ditulis tanpa tahun edisi. Gunakan edisi terbaru yang berlaku di laboratorium; batas keterulangan (repeatability) dan reprodusibilitas berbeda antara ASTM dan ISO.</div>
+      </section>
+
+      <!-- ===================================================== KONVERSI -->
+      <section class="page" id="konversi" data-part="D · Sampling &amp; pengujian" data-short="Konversi basis &amp; satuan" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kalkulator konversi basis dan satuan</h1>
+          <p class="lead">Ubah hasil laboratorium dari satu basis ke basis lain (ar, adb, db, daf), konversi satuan nilai kalori, dan perkirakan nilai kalori bersih (NAR).</p>
+        </header>
+
+        <h2 class="h-sec">Konversi basis</h2>
+        <div class="card bb-conv">
+          <div class="bb-num-grid">
+            <label>Nilai parameter <input type="number" step="any" id="cvX" value="5400"></label>
+            <label>Basis asal
+              <select id="cvFrom"><option value="adb">adb</option><option value="ar">ar</option><option value="db">db</option><option value="daf">daf</option></select></label>
+            <label>Kadar air total, TM <small>% ar</small><input type="number" step="0.01" id="cvTM" value="28"></label>
+            <label>Air lembab, IM <small>% adb</small><input type="number" step="0.01" id="cvIM" value="15"></label>
+            <label>Abu <small>% adb</small><input type="number" step="0.01" id="cvA" value="5"></label>
+          </div>
+          <div id="cvOut" aria-live="polite"></div>
+          <p class="small muted">Berlaku untuk parameter selain air: nilai kalori kotor, zat terbang, karbon tetap, abu, belerang, karbon. Basis daf tidak bermakna untuk abu itu sendiri.</p>
+        </div>
+        <details class="more"><summary>Rumus konversi</summary>
+          <div class="formula">adb → db : × 100 ÷ (100 − IM)<br>adb → ar : × (100 − TM) ÷ (100 − IM)<br>adb → daf : × 100 ÷ (100 − IM − Abu<sub>adb</sub>)</div>
+        </details>
+
+        <h2 class="h-sec">Satuan nilai kalori</h2>
+        <div class="card bb-conv">
+          <div class="bb-num-grid">
+            <label>kkal/kg <input type="number" step="any" id="uK" value="6322"></label>
+            <label>MJ/kg <input type="number" step="any" id="uM"></label>
+            <label>Btu/lb <input type="number" step="any" id="uB"></label>
+          </div>
+          <p class="small muted">1 kkal/kg = 0,0041868 MJ/kg = 1,8 Btu/lb.</p>
+        </div>
+
+        <h2 class="h-sec">Perkiraan nilai kalori bersih (NAR)</h2>
+        <div class="card bb-conv">
+          <div class="bb-num-grid">
+            <label>GAR <small>kkal/kg ar</small><input type="number" step="any" id="nG" value="4200"></label>
+            <label>TM <small>% ar</small><input type="number" step="any" id="nTM" value="35"></label>
+            <label>Hidrogen <small>% ar, tanpa H dari air</small><input type="number" step="any" id="nH" value="3.2"></label>
+          </div>
+          <div id="nOut" aria-live="polite"></div>
+          <p class="small muted">Pendekatan: NAR ≈ GAR − 50,6 × H − 5,85 × TM (kkal/kg). Untuk angka resmi gunakan ISO 1928 atau ASTM D5865 dengan data lengkap.</p>
+        </div>
+      </section>
+
+      <!-- ===================================================== LATIHAN -->
+      <section class="page" id="latihan" data-part="E · Latihan" data-short="Latihan soal" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Latihan soal</h1>
+          <p class="lead">Soal disusun otomatis dari isi situs: kode HS produk, arti istilah, konsep, dan hitungan subpos dari data CoA acak. Riwayat skor disimpan di peramban ini saja.</p>
+        </header>
+        <div class="card bb-quiz">
+          <div class="bb-quiz-top">
+            <div class="seg" id="qzSeg"></div>
+            <span class="small muted" id="qzScore"></span>
+          </div>
+          <div id="qzBox" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== GLOSARIUM -->
+      <section class="page" id="glosarium" data-part="Tools" data-short="Glosarium" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Tools</p>
+          <h1>Glosarium</h1>
+          <p class="lead">Istilah batubara, pengujian, sampling, dan HS dengan penjelasan singkat. Istilah yang sama otomatis bergaris titik-titik di seluruh situs.</p>
+        </header>
+        <div class="table-tools bb-tools">
+          <div class="seg" id="glSeg"></div>
+          <input id="glQ" type="search" placeholder="Cari istilah…" aria-label="Cari istilah">
+        </div>
+        <div id="glList" class="bb-gl"></div>
+      </section>
+
+      <!-- ===================================================== SUMBER -->
+      <section class="page" id="sumber" data-part="Appendix" data-short="Sumber &amp; batasan" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Appendix</p>
+          <h1>Sumber dan batasan</h1>
+        </header>
+        <h2 class="h-sec">Sumber utama</h2>
+        <ul class="tight">
+          <li>Buku Tarif Kepabeanan Indonesia (BTKI) 2022, Bab 25–31, 38, 85.</li>
+          <li>WCO, Explanatory Notes to the Harmonized System 2022, pos 25.30, 27.01–27.08.</li>
+          <li>ASEAN, Supplementary Explanatory Notes AHTN 2022 (pos tarif 2701.12.10).</li>
+          <li>ASTM D388 (klasifikasi peringkat), D2013, D2234, D3172–D3175, D3302, D4239, D5865, D409, D720, D1857, D6883, D7430.</li>
+          <li>ISO 589, 562, 1171, 1928, 11722, 13909, 18283, 19579, 7404-5.</li>
+          <li>PER-24/BC/2024 tentang petunjuk teknis pengambilan contoh barang.</li>
+          <li>Materi pelatihan penyusun: klasifikasi, pengujian, dan sampling batubara (Balikpapan, November 2025), serta peta pikiran "Batu bara dari pembentukan sampai produk hilir".</li>
+        </ul>
+        <h2 class="h-sec">Batasan</h2>
+        <ul class="tight">
+          <li>Kode 8 digit dicocokkan dengan BTKI 2022 Bab 1–40; kode 4 atau 6 digit (ditandai) belum dicocokkan pada tingkat 8 digit. Pos 85.45 di luar cakupan pencocokan itu.</li>
+          <li>Suhu, tekanan, dan komposisi proses adalah kisaran umum untuk belajar; pabrik nyata bisa berbeda.</li>
+          <li>Ekspor pos 27.01 (tidak diaglomerasi), 27.02, dan 27.03 diatur ketentuan perdagangan tersendiri (lihat Permendag 15/2026 tentang ET Batubara, LS, BUMN Ekspor). Ketentuan itu wajib diverifikasi pada dokumen resmi dan tidak mengubah kode HS barang.</li>
+          <li>Rumus Parr dan pendekatan NAR adalah perkiraan.</li>
+        </ul>
+      </section>
+
+      <section class="page" id="ketentuan" data-part="Appendix" data-short="Ketentuan &amp; penafian" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Appendix</p>
+          <h1>Ketentuan dan penafian</h1>
+        </header>
+        <p>Materi ini edukasi umum, disajikan apa adanya tanpa jaminan. Isinya bukan penetapan klasifikasi barang, bukan keputusan instansi mana pun, dan bukan nasihat hukum, kepabeanan, teknis, atau bisnis. Klasifikasi akhir bergantung pada identifikasi barang dan peraturan yang berlaku pada saat itu.</p>
+        <p>Situs disusun dengan bantuan AI dan perlu ditelaah sebelum digunakan. Penggunaan isinya menjadi tanggung jawab masing-masing pengguna.</p>
+        <p>© 2026 Penyusun. Hak cipta dilindungi. Isi boleh dibaca dan dikutip sebagian kecil untuk pendidikan dengan menyebut sumber.</p>
+      </section>
+
+      <nav class="pager" id="pager" aria-label="Bab sebelumnya dan berikutnya"></nav>
+      <footer class="footer"><p>Terakhir diperbarui Desember 2026. © 2026 Penyusun. Materi edukasi, bukan nasihat atau penetapan resmi.</p></footer>
+    </main>
+  </div>
+
+  <dialog id="detail" class="detail" aria-labelledby="dTitle">
+    <form method="dialog" class="detail-close"><button aria-label="Tutup">✕</button></form>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <div id="tipLayer" class="tip-layer"></div>
+
+  <script src="assets/js/bb-data.js?v=4"></script>
+  <script src="assets/js/bb-app.js?v=4"></script>
+</body>
+</html>
