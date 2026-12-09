@@ -452,10 +452,14 @@
   function initMind() {
     const box = $("#mmBox");
     const fl = $("#mmFlows");
-    if (fl) fl.innerHTML = `<h2 class="h-sec" id="mindmap-bagan">Semua bagan alir</h2>
-      <p>Kelima bagan alir dari Pohon industri dalam satu halaman. Warnanya mengikuti warna standar klaster, sama dengan titik pada label produk. Arahkan kursor ke kotak untuk melihat jalurnya; klik kotak untuk detail.</p>
-      ${clLegend()}
-      ${Object.entries(CL).map(([k, c]) => `<h2 class="h-sec" id="mindmap-bagan-${k}">${esc(c.name)}</h2><p class="small muted">${esc(c.pos)} · <a href="#klaster/${k}">buka di Pohon industri</a></p>${stdLegend(c)}${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(k, null, null, true)}</div>`).join("")}`;
+    if (fl) {
+      const seenE = new Set(), allE = [];
+      Object.values(D.flows).flat().forEach((e) => { const key = e.join("→"); if (!seenE.has(key)) { seenE.add(key); allE.push(e); } });
+      fl.innerHTML = `<h2 class="h-sec" id="mindmap-bagan">Bagan alir lengkap</h2>
+      <p>Semua alur dari kelima klaster Pohon industri digabung dalam satu bagan, dari bahan mentah di kiri sampai produk akhir di kanan. Warnanya mengikuti warna standar klaster, sama dengan titik pada label produk; kotak proses ikut warna klaster hasilnya. Arahkan kursor ke kotak untuk melihat jalurnya; klik kotak untuk detail.</p>
+      ${clLegend()}${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, allE, null, true)}</div>
+      <p class="small muted">Bagan bisa digeser ke samping. Bagan per klaster ada di <a href="#pohon">Pohon industri</a>.</p>`;
+    }
     const ctx = document.createElement("canvas").getContext("2d");
     const tw = (s, d) => { ctx.font = d === 0 ? "600 16px Georgia, serif" : d === 1 ? "650 13px system-ui, sans-serif" : "13px system-ui, sans-serif"; return ctx.measureText(s).width; };
     let uid = 0;
@@ -700,12 +704,11 @@
       const ln = wrap(it.n, 22);
       boxes += `<g class="bg-node${ext ? " bg-ext" : ""}${foc ? " bg-focus" : ""}" data-n="${i}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="fill:${ext ? `color-mix(in srgb, ${COL[i]} 7%, var(--surface))` : tint(COL[i])};stroke:${COL[i]}"/>${ext ? "" : `<rect class="bg-bar" x="${x0}" y="${y0}" width="5" height="${BH}" rx="2" style="fill:${COL[i]}"/>`}${ln.map((t, j) => `<text class="bg-name" x="${x0 + 12}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 12}" y="${y0 + BH - 7}" style="fill:${COL[i]}">${esc(it.hs)}</text></g>`;
     });
-    return `<svg class="bg-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : "Bagan asal-usul " + esc((IT[focus] || {}).n || "")}"><defs>${defs}</defs><g class="bg-edges">${edges}</g>${boxes}</svg>`;
+    return `<svg class="bg-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : focus ? "Bagan asal-usul " + esc((IT[focus] || {}).n || "") : "Bagan alir semua produk batubara"}"><defs>${defs}</defs><g class="bg-edges">${edges}</g>${boxes}</svg>`;
   }
   /* sorotan arah saat kursor di atas kotak bagan */
   let bagUid = 0;
   const BAG_PAL = ["#7c3aed", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#059669", "#c026d3", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#db2777", "#b45309", "#0284c7"];
-  const stdLegend = (c) => `<div class="bb-legend"><span><i style="background:${tint(c.c)};border-color:${c.c}"></i>Produk klaster ini</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed"></i>Produk klaster lain (warna klasternya)</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed;border-radius:8px"></i>Proses (warna klaster hasilnya)</span></div>`;
   const HINT0 = "Arahkan kursor (atau tekan Tab) ke sebuah kotak: jalur asal (hulu) dan hasilnya (hilir) menyala, dan garisnya bergerak searah alur.";
   const bagHint = () => `<p class="bg-hint small no-term" aria-live="polite">${HINT0}</p>`;
   function bagHL(svg, n) {
