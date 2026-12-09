@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* =========================================================
    Peta Produk Batubara · gaya tambahan (dimuat setelah shell.css)
    ========================================================= */
@@ -283,7 +284,8 @@ a.code-pill:hover, button.code-pill:hover { border-color: var(--accent); }
 .bg-node.bg-focus rect { stroke-width: 4; }
 .bb-fk-steps { list-style: none; padding: 0; margin: 0; }
 .fk-step { border-left-color: var(--pc); }
-.bb-io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
+.bb-io { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0; }
+.bb-io > div { min-width: 0; }
 .bb-io b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
 .bb-hsout { font-size: .9rem; margin: 0; }
 .bb-fk-down p { margin: 6px 0 8px; }
@@ -338,3 +340,13 @@ td .src-ref { white-space: normal; }
 .bg-svg.hl .bg-node.up rect:first-of-type, .bg-svg.hl .bg-node.down rect:first-of-type { stroke-width: 2.4; }
 @keyframes bgflow { to { stroke-dashoffset: -15; } }
 @media (prefers-reduced-motion: reduce) { .bg-svg.hl .bg-edge.on { animation: none; stroke-dasharray: none; } }
+
+/* ---------- chip tidak meluber + legenda warna klaster ---------- */
+.chip { max-width: 100%; }
+.chip .hs { white-space: nowrap; }
+.bb-cl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-alt); font-size: .82rem; }
+.bb-cl-lbl { font-weight: 600; color: var(--muted); margin-right: 2px; }
+.bb-cl-key { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; }
+.bb-cl-key::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+a.bb-cl-key:hover { text-decoration: underline; }
+.bb-cl-key.ext { color: var(--muted); }

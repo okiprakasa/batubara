@@ -19,6 +19,7 @@
   const srcRefs = (keys) => keys.split(",").filter((k) => SRC[k]).map((k) => `<a class="src-ref" href="#src-${k}" title="${esc(SRC[k][1])}">[${srcNo[k]}] ${esc(SRC[k][0])}</a>`).join("; ");
   const srcLine = (keys, note) => `<p class="src no-term"><b>Sumber:</b> ${srcRefs(keys)}.${note ? " " + esc(note) : ""}</p>`;
   const cvar = (k) => `--c:${CL[k].c};--t:${tint(CL[k].c)}`;
+  const clLegend = () => `<div class="bb-cl-legend no-term" role="note"><span class="bb-cl-lbl">Arti warna titik pada label produk:</span>${Object.entries(CL).map(([k, c]) => `<a class="bb-cl-key" href="#klaster/${k}" style="${cvar(k)}">${esc(c.name)}</a>`).join("")}<span class="bb-cl-key ext" style="--c:#999">Bahan dari luar batubara</span></div>`;
 
   /* =====================================================
      HS helpers
@@ -812,6 +813,7 @@
       <h2 class="h-sec" id="fk-asal">Asal-usul: dari batubara mentah sampai ${esc(it.n)}</h2>
       ${lin.length ? `${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
       <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
+      ${steps.length ? clLegend() : ""}
       ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
       <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
       ${spec ? `<div class="table-wrap plain"><table class="simple-table"><thead><tr><th>Parameter</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody>${spec.map(([a, b, k]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="small">${k ? srcRefs(k) : `<span class="muted">dihitung dari rumus kimia</span>`}</td></tr>`).join("")}</tbody></table></div><p class="small muted">${spec.some((r) => r[2] === "platts") ? "Angka S&amp;P Global Platts adalah spesifikasi acuan pasar untuk satu kelas (mis. Peak Downs, Low Vol PCI, kokas 62/60), bukan batas wajib; batubara lain bisa berbeda. " : ""}${spec.some((r) => r[2] === "kira") ? "Baris bersumber \"Perkiraan penyusun\" belum punya rujukan tunggal. " : ""}Metode ujinya ada di <a href="#ujilab">Uji laboratorium</a>.</p>` : `<p class="muted">Belum ada data mutu khas untuk produk ini. Lihat <a href="#ujilab">Uji laboratorium</a> untuk parameter yang umum diuji.</p>`}
@@ -829,6 +831,7 @@
      ===================================================== */
   function initProses() {
     const grid = $("#procGrid");
+    grid.insertAdjacentHTML("beforebegin", clLegend());
     grid.innerHTML = Object.entries(PR).map(([k, p]) => {
       const io = procIO(k);
       return `<article class="card bb-proc" data-q="${esc(norm(p.n + " " + p.d + " " + p.out))}"><h3><button type="button" class="link-btn" data-proc="${k}">${esc(p.n)}</button></h3><span class="pt">${esc(p.t)}</span><p>${esc(p.d)}</p>
