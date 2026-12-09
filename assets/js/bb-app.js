@@ -329,8 +329,11 @@
     obs.observe(el, { childList: true, subtree: true });
   }
 
+  /* Popup istilah bertingkat (seperti situs CPO): istilah di dalam popup bisa
+     di-hover/klik lagi dan membuka popup baru di atasnya; popup sebelumnya tetap. */
   const layer = $("#tipLayer");
-  let tipStack = [], tipAnchor = null, hideT = null, showT = null;
+  const tipStack = [];          // tipStack[level] = { el, anchor, key, pinned, timer }
+  let showT = null;
   const isSheet = () => matchMedia("(max-width: 640px), (pointer: coarse)").matches;
   function tipContent(el) {
     if (el.dataset.g != null) {
@@ -346,58 +349,123 @@
       return { kind: "Kode HS", title: k, alias: "", body: `<p>${esc(D.hsDict[k])}</p>${hsPathHtml(k)}${its.length ? `<div class="tip-rel"><span class="tip-rel-l">Produk di kode ini</span><div class="chips-row">${its.slice(0, 8).map((it) => chip(it.id)).join("")}</div></div>` : ""}`, key: "hs:" + k, actions: `<a class="btn small" href="#kode/${k}">Buka di Kamus HS</a>` };
     }
   }
-  function renderTip() {
-    const c = tipStack[tipStack.length - 1];
-    if (!c) { layer.innerHTML = ""; layer.classList.remove("sheet"); return; }
-    layer.classList.toggle("sheet", isSheet());
-    layer.innerHTML = `<div class="tip${c.pinned ? " pinned" : ""}" role="dialog" aria-label="${esc(c.title)}">
-      <div class="tip-head">${tipStack.length > 1 ? `<button class="tip-back" type="button" aria-label="Kembali">←</button>` : ""}<div class="tip-titles"><span class="tip-kind">${esc(c.kind)}</span><span class="tip-title">${esc(c.title)}</span>${c.alias ? `<span class="tip-alias">${esc(c.alias)}</span>` : ""}</div><button class="tip-x-btn" type="button" aria-label="Tutup">✕</button></div>
-      <div class="tip-body">${c.body}</div><div class="tip-actions">${c.actions || ""}</div></div>`;
-    const body = $(".tip-body", layer); body.dataset.selfTerm = c.key; linkify(body); obs && obs.takeRecords();
-    const tip = $(".tip", layer);
-    if (!isSheet() && tipAnchor) {
-      const r = tipAnchor.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-      let x = Math.min(Math.max(8, r.left), innerWidth - w - 8);
-      let y = r.bottom + 8; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8);
-      tip.style.left = x + "px"; tip.style.top = y + "px";
+  function placeTip(t) {
+    const el = t.el;
+    if (isSheet()) { el.style.left = el.style.top = ""; return; }
+    const a = t.anchor && t.anchor.isConnected ? t.anchor.getBoundingClientRect() : null;
+    const w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
+    let x, y;
+    if (a) {
+      x = Math.min(Math.max(8, a.left - 16), vw - w - 8);
+      y = a.bottom + 8;
+      if (y + h > vh - 8 && a.top - h - 8 > 8) y = a.top - h - 8;
+      if (y + h > vh - 8) y = Math.max(8, vh - h - 8);
+    } else { x = (vw - w) / 2; y = Math.max(8, (vh - h) / 3); }
+    el.style.left = x + "px"; el.style.top = y + "px";
+  }
+  function closeFrom(level) {
+    for (let i = tipStack.length - 1; i >= level; i--) {
+      const t = tipStack[i]; if (!t) continue;
+      clearTimeout(t.timer);
+      if (t.anchor && t.anchor.classList) t.anchor.classList.remove("term-open");
+      t.el.remove();
     }
-    tip.addEventListener("mouseenter", () => clearTimeout(hideT));
-    tip.addEventListener("mouseleave", () => { if (!c.pinned) hideT = setTimeout(closeTips, 250); });
+    tipStack.length = Math.min(tipStack.length, level);
+    if (!tipStack.length) layer.classList.remove("sheet");
   }
-  function openTip(el, pinned, nested) {
-    const c = tipContent(el); if (!c) return;
-    c.pinned = pinned;
-    if (nested) tipStack.push(c); else { tipStack = [c]; tipAnchor = el; }
-    $$(".term-open").forEach((t) => t.classList.remove("term-open"));
-    if (tipAnchor) tipAnchor.classList.add("term-open");
-    renderTip();
+  function closeTips() { closeFrom(0); }
+  function laterClose(level) {
+    const t = tipStack[level]; if (!t || t.pinned) return;
+    clearTimeout(t.timer);
+    t.timer = setTimeout(() => closeFrom(level), 280);
   }
-  function closeTips() { tipStack = []; $$(".term-open").forEach((t) => t.classList.remove("term-open")); renderTip(); }
+  const levelOf = (node) => { const c = node.closest(".tip"); return c ? +c.dataset.level + 1 : 0; };
+  function openTip(anchor, level, pinned) {
+    const c = tipContent(anchor); if (!c) return;
+    closeFrom(level);
+    const el = document.createElement("div");
+    el.className = "tip" + (pinned ? " pinned" : "");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", c.title);
+    el.dataset.level = level;
+    el.style.zIndex = 1000 + level;
+    el.innerHTML = `<div class="tip-head">${level > 0 ? `<button class="tip-back" type="button" aria-label="Tutup popup ini, kembali ke istilah sebelumnya">←</button>` : ""}<div class="tip-titles"><span class="tip-kind">${esc(c.kind)}</span><span class="tip-title">${esc(c.title)}</span>${c.alias ? `<span class="tip-alias">${esc(c.alias)}</span>` : ""}</div><button class="tip-x-btn" type="button" aria-label="Tutup">✕</button></div>
+      <div class="tip-body">${c.body}</div><div class="tip-actions">${c.actions || ""}</div>`;
+    layer.appendChild(el);
+    const t = { el, anchor, key: c.key, pinned: !!pinned, timer: null };
+    tipStack[level] = t; tipStack.length = level + 1;
+    const body = $(".tip-body", el);
+    // jangan tautkan istilah yang sedang dibuka di popup ini maupun di popup induknya
+    body.dataset.selfTerm = c.key; linkify(body); obs && obs.takeRecords();
+    tipStack.slice(0, level).forEach((p) => $$(".term", body).forEach((sp) => { if (keyOf(sp) === p.key) sp.replaceWith(document.createTextNode(sp.textContent)); }));
+    layer.classList.toggle("sheet", isSheet());
+    placeTip(t);
+    if (anchor && anchor.classList) anchor.classList.add("term-open");
+    el.addEventListener("mouseenter", () => { for (let i = 0; i <= level; i++) if (tipStack[i]) clearTimeout(tipStack[i].timer); });
+    el.addEventListener("mouseleave", (ev) => {
+      const to = ev.relatedTarget;
+      if (to && to.closest && to.closest(".tip")) return;
+      for (let i = level; i >= 0; i--) laterClose(i);
+    });
+    return t;
+  }
+  // hover (mouse)
   document.addEventListener("mouseover", (e) => {
     if (isSheet()) return;
-    const t = e.target.closest(".term"); if (!t || t.closest(".tip")) return;
-    clearTimeout(hideT); clearTimeout(showT);
-    if (tipStack[0] && tipStack[0].pinned) return;
-    showT = setTimeout(() => openTip(t, false), 220);
+    const term = e.target.closest && e.target.closest(".term"); if (!term) return;
+    const lvl = levelOf(term);
+    for (let i = 0; i < lvl; i++) if (tipStack[i]) clearTimeout(tipStack[i].timer);
+    const cur = tipStack[lvl];
+    if (cur && cur.anchor === term) { clearTimeout(cur.timer); return; }
+    if (cur && cur.pinned) return;
+    clearTimeout(showT);
+    showT = setTimeout(() => openTip(term, lvl, false), 220);
   });
   document.addEventListener("mouseout", (e) => {
-    const t = e.target.closest(".term"); if (!t || t.closest(".tip")) return;
+    const term = e.target.closest && e.target.closest(".term"); if (!term) return;
     clearTimeout(showT);
-    if (tipStack[0] && !tipStack[0].pinned) hideT = setTimeout(closeTips, 250);
+    const lvl = levelOf(term), to = e.relatedTarget;
+    if (to && to.closest && to.closest(".tip")) return;
+    if (tipStack[lvl] && tipStack[lvl].anchor === term) laterClose(lvl);
+    for (let i = lvl - 1; i >= 0; i--) laterClose(i);
   });
+  // klik / ketuk: menyematkan popup (tidak hilang saat kursor pergi)
   document.addEventListener("click", (e) => {
-    const t = e.target.closest(".term");
-    if (t) { e.preventDefault(); const inTip = !!t.closest(".tip"); if (inTip) { tipStack[tipStack.length - 1].pinned = true; openTip(t, true, true); } else openTip(t, true); return; }
-    if (e.target.closest(".tip-x-btn")) { closeTips(); return; }
-    if (e.target.closest(".tip-back")) { tipStack.pop(); renderTip(); return; }
-    if (e.target.closest(".tip a")) { closeTips(); return; }
-    if (!e.target.closest(".tip") && tipStack.length) closeTips();
+    const term = e.target.closest(".term");
+    if (term) {
+      e.preventDefault();
+      clearTimeout(showT);
+      const lvl = levelOf(term), cur = tipStack[lvl];
+      for (let i = 0; i < lvl; i++) if (tipStack[i]) { tipStack[i].pinned = true; tipStack[i].el.classList.add("pinned"); clearTimeout(tipStack[i].timer); }
+      if (cur && cur.anchor === term) { cur.pinned = true; cur.el.classList.add("pinned"); clearTimeout(cur.timer); return; }
+      openTip(term, lvl, true);
+      return;
+    }
+    const tip = e.target.closest(".tip");
+    if (tip) {
+      const lvl = +tip.dataset.level;
+      if (e.target.closest(".tip-x-btn, .tip-back")) { closeFrom(lvl); return; }
+      if (e.target.closest("a, [data-item], [data-proc]")) { closeTips(); return; }
+      const t = tipStack[lvl]; if (t) { t.pinned = true; tip.classList.add("pinned"); }
+      return;
+    }
+    if (tipStack.length) closeTips();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && tipStack.length) closeTips();
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("term")) { e.preventDefault(); openTip(e.target, true, !!e.target.closest(".tip")); }
+    if (e.key === "Escape" && tipStack.length) { closeFrom(tipStack.length - 1); return; }
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("term")) {
+      e.preventDefault();
+      const t = openTip(e.target, levelOf(e.target), true);
+      const f = t && t.el.querySelector(".term, button"); if (f) f.focus({ preventScroll: true });
+    }
   });
-  addEventListener("scroll", () => { if (tipStack.length && !isSheet()) closeTips(); }, { passive: true });
+  const repositionTips = () => tipStack.forEach((t) => {
+    if (!t) return;
+    if (!t.pinned && t.anchor && t.anchor.isConnected) { const r = t.anchor.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return closeFrom(+t.el.dataset.level); }
+    placeTip(t);
+  });
+  addEventListener("scroll", () => { if (tipStack.length && !isSheet()) requestAnimationFrame(repositionTips); }, { passive: true, capture: true });
+  addEventListener("resize", () => requestAnimationFrame(repositionTips));
 
   /* =====================================================
      Pencarian
