@@ -14,6 +14,10 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const CL = D.clusters, IT = D.items, PR = D.processes;
   const tint = (c) => `color-mix(in srgb, ${c} 14%, var(--surface))`;
+  const SRC = D.src;
+  const srcNo = Object.fromEntries(Object.keys(SRC).map((k, i) => [k, i + 1]));
+  const srcRefs = (keys) => keys.split(",").filter((k) => SRC[k]).map((k) => `<a class="src-ref" href="#src-${k}" title="${esc(SRC[k][1])}">[${srcNo[k]}] ${esc(SRC[k][0])}</a>`).join("; ");
+  const srcLine = (keys, note) => `<p class="src no-term"><b>Sumber:</b> ${srcRefs(keys)}.${note ? " " + esc(note) : ""}</p>`;
   const cvar = (k) => `--c:${CL[k].c};--t:${tint(CL[k].c)}`;
 
   /* =====================================================
@@ -492,10 +496,10 @@
   function initRank() {
     const R = [["Gambut", "#8a6a3f"], ["Lignit", "#6b4a2b"], ["Subbitumen", "#4a3a2c"], ["Bitumen", "#2f2c2a"], ["Antrasit", "#111214"]];
     const PROP = {
-      c: { l: "Karbon (daf, %)", min: 40, max: 100, v: [[50, 60], [60, 70], [70, 77], [77, 90], [90, 96]], u: "%" },
-      vm: { l: "Zat terbang (daf, %)", min: 0, max: 80, v: [[60, 75], [45, 60], [40, 50], [14, 45], [2, 14]], u: "%" },
-      m: { l: "Air bawaan (%)", min: 0, max: 95, v: [[75, 90], [30, 60], [15, 30], [2, 15], [1, 5]], u: "%" },
-      cv: { l: "Nilai kalori (kkal/kg, mmmf)", min: 0, max: 9000, v: [[1000, 2500], [2500, 4611], [4611, 6389], [5833, 8600], [7700, 8300]], u: "" }
+      c: { s: "kira", n: "Kisaran kasar penyusun.", l: "Karbon (daf, %)", min: 40, max: 100, v: [[50, 60], [60, 70], [70, 77], [77, 90], [90, 96]], u: "%" },
+      vm: { s: "d388,kira", n: "Batas 14 % (bitumen/antrasit) dari ASTM D388 (basis dmmf); ujung lain dan gambut perkiraan penyusun.", l: "Zat terbang (daf, %)", min: 0, max: 80, v: [[60, 75], [45, 60], [40, 50], [14, 45], [2, 14]], u: "%" },
+      m: { s: "kira", n: "Kisaran kasar penyusun.", l: "Air bawaan (%)", min: 0, max: 95, v: [[75, 90], [30, 60], [15, 30], [2, 15], [1, 5]], u: "%" },
+      cv: { s: "d388,kira", n: "Batas 4.611, 5.833, dan 6.389 kkal/kg dari ASTM D388 (8.300, 10.500, 11.500 Btu/lb); ujung lain dan gambut perkiraan penyusun.", l: "Nilai kalori (kkal/kg, mmmf)", min: 0, max: 9000, v: [[1000, 2500], [2500, 4611], [4611, 6389], [5833, 8600], [7700, 8300]], u: "" }
     };
     const box = $("#rankLadder");
     let cur = "c";
@@ -505,18 +509,20 @@
       box.innerHTML = `<div class="seg">${Object.entries(PROP).map(([k, v]) => `<button type="button" class="seg-btn" data-k="${k}" aria-pressed="${k === cur}">${v.l.split(" (")[0]}</button>`).join("")}</div>
         <div class="rk-bars">${R.map(([n, col], i) => `<div class="rk-row"><b>${n}</b><div class="rk-track"><i style="left:${sc(p.v[i][0])}%;width:${Math.max(1.5, sc(p.v[i][1]) - sc(p.v[i][0]))}%;background:${col}"></i></div><span class="rk-val">${fmt(p.v[i][0], 0)}–${fmt(p.v[i][1], 0)}${p.u}</span></div>`).join("")}
         <div class="rk-scale"><span></span><span><i>${fmt(p.min, 0)}</i><i>${fmt((p.min + p.max) / 2, 0)}</i><i>${fmt(p.max, 0)}</i></span><span></span></div></div>
-        <p class="small muted rk-note">${p.l}. ${cur === "vm" ? "Batas antrasit menurut HS: ≤ 14 % pada basis dmmf." : cur === "cv" ? "Garis batas HS batubara bitumen: 5.833 kkal/kg mmmf." : cur === "m" ? "Air di lapisan (bed moisture) saat masih di tambang." : "Makin tinggi peringkat, makin kaya karbon."}</p>`;
+        <p class="small muted rk-note">${p.l}. ${cur === "vm" ? "Batas antrasit menurut HS: ≤ 14 % pada basis dmmf." : cur === "cv" ? "Garis batas HS batubara bitumen: 5.833 kkal/kg mmmf." : cur === "m" ? "Air di lapisan (bed moisture) saat masih di tambang." : "Makin tinggi peringkat, makin kaya karbon."}</p>${srcLine(p.s, p.n)}`;
     }
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; draw(); } });
     draw();
   }
   function initKarbon() {
-    const R = [["Kayu (bahan asal)", 50, 6, 43, 1], ["Gambut", 57, 5.5, 35, 2.5], ["Lignit", 69, 5, 24, 2], ["Subbitumen", 75, 5, 18, 2], ["Bitumen", 84, 5.3, 8.5, 2.2], ["Antrasit", 93, 3, 2.5, 1.5]];
+    // C dan H: Speight (2008) Tabel D.1, kecuali subbitumen (interpolasi) dan antrasit (perkiraan); O + N + S = 100 - C - H
+    const R = [["Kayu (bahan asal)", 50, 6, 43, 1], ["Gambut", 55, 6, 37, 2], ["Lignit", 68, 5, 25, 2], ["Subbitumen*", 73, 5, 20, 2], ["Bitumen", 78, 5, 15, 2], ["Antrasit*", 93, 3, 2.5, 1.5]];
     const C = [["Karbon (C)", "#2b2e33"], ["Hidrogen (H)", "#4f8fcf"], ["Oksigen (O)", "#d9822b"], ["N + S", "#a8a29a"]];
     $("#chEl").innerHTML = `<h3 class="h-card">Komposisi unsur dari kayu sampai antrasit</h3>
       <div class="el-rows">${R.map(([n, ...v]) => `<div class="el-row"><b>${n}</b><div class="el-bar">${v.map((x, i) => `<i style="flex:${x};background:${C[i][1]}" title="${C[i][0]} ${fmt(x, 1)} %">${x >= 8 ? fmt(x, 0) + " %" : ""}</i>`).join("")}</div></div>`).join("")}</div>
       <div class="bs-leg" style="margin-top:8px">${C.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>
-      <div class="el-out"><div><b>Yang keluar</b><span>H2O · CO2 · CH4</span></div><div><b>Yang tertinggal</b><span>kerangka karbon aromatik yang makin rapat</span></div><div><b>Akibatnya</b><span>karbon %, nilai kalori naik; zat terbang, air turun</span></div></div>`;
+      <div class="el-out"><div><b>Yang keluar</b><span>H2O · CO2 · CH4</span></div><div><b>Yang tertinggal</b><span>kerangka karbon aromatik yang makin rapat</span></div><div><b>Akibatnya</b><span>karbon %, nilai kalori naik; zat terbang, air turun</span></div></div>
+      ${srcLine("speight,kira", "Persen berat basis kering bebas abu (daf), dibulatkan. Karbon dan hidrogen kayu, gambut, lignit, dan bitumen dari Speight (2008) Tabel D.1; oksigen dan N + S dihitung sebagai sisa (100 − C − H). *Subbitumen diisi di antara lignit dan bitumen; antrasit perkiraan penyusun, sejalan dengan karbon tetap antrasit ≥ 92 % dmmf di ASTM D388. Batubara bitumen sendiri berkisar lebar, sekitar 78–90 % C.")}`;
   }
   function initBasis() {
     const box = $("#basisViz");
@@ -572,7 +578,14 @@
       const vm = (v.vmm || 0) + (v.vom || 0);
       const tm = inc.includes("fm") ? `<tr class="sum"><td>Kadar air total (air bebas + air lembab)</td><td class="v">${fmt(v.fm + v.im, 2)} %</td></tr>` : "";
       const note = { ar: "Semua isi sampel seperti saat diterima. Dasar kontrak dagang (GAR, NAR).", adb: "Air bebas sudah hilang saat dikeringkan di udara; ini basis hasil laboratorium. Perhatikan angkanya kembali ke data CoA: IM 15, abu 5, VM 40, FC 40.", db: "Semua air dikeluarkan. Abu masih dihitung.", daf: "Air dan abu dikeluarkan. Zat terbang di sini masih memuat bahan mineral terbang.", dmmf: "Air dan seluruh bahan mineral dikeluarkan (rumus Parr). Basis zat terbang di Catatan Subpos 1 dan 2 Bab 27." }[cur];
-      return `<table class="cv-table bv-table"><thead><tr><th>Komponen pada basis ${cur}</th><th>%</th></tr></thead><tbody>${rows}${tm}${inc.includes("vom") && inc.includes("vmm") ? `<tr class="sum"><td>Zat terbang (mineral + organik)</td><td class="v">${fmt(vm, 2)} %</td></tr>` : ""}</tbody></table><p class="small">${note}</p>`;
+      const how = {
+        ar: "Sampel seperti saat tiba di lab, disimpan tertutup agar airnya tidak berubah. Belum ada perlakuan.",
+        adb: "Dari ar: sampel diangin-anginkan (oven maks 40 °C) sampai berat tetap sehingga air bebas hilang, lalu digerus lolos 250 µm. Semua uji dilakukan pada basis ini.",
+        db: "Dari adb: air lembab diukur di oven 104–110 °C (±1 jam), lalu hasil lain dibagi (100 − IM). Sampel untuk uji lain tidak ikut dikeringkan; angkanya dihitung.",
+        daf: "Dari db: abu diukur dengan membakar sampel di muffle furnace 700–750 °C (ASTM) atau 815 °C (ISO), lalu abu dikeluarkan dari penyebut.",
+        dmmf: "Dari daf: tanpa pemanasan. Bahan mineral diperkirakan 1,08 × abu + 0,55 × belerang (Parr), lalu dikeluarkan dari penyebut."
+      }[cur];
+      return `<p class="bv-how"><b>Perlakuan:</b> ${how}</p><table class="cv-table bv-table"><thead><tr><th>Komponen pada basis ${cur}</th><th>%</th></tr></thead><tbody>${rows}${tm}${inc.includes("vom") && inc.includes("vmm") ? `<tr class="sum"><td>Zat terbang (mineral + organik)</td><td class="v">${fmt(vm, 2)} %</td></tr>` : ""}</tbody></table><p class="small">${note}</p>${srcLine("contoh,d3180,iso1170,d388")}`;
     }
     function draw() {
       box.innerHTML = `<div class="seg">${BASES.map(([b]) => `<button type="button" class="seg-btn" data-b="${b}" aria-pressed="${b === cur}">${b}</button>`).join("")}</div>
@@ -757,7 +770,7 @@
       <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
       ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
       <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
-      ${spec ? `<div class="table-wrap plain"><table class="simple-table"><thead><tr><th>Parameter</th><th>Nilai tipikal</th><th>Catatan</th></tr></thead><tbody>${spec.map(([a, b, n]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="small muted">${esc(n)}</td></tr>`).join("")}</tbody></table></div><p class="small muted">Kisaran tipikal untuk belajar, bukan spesifikasi kontrak. Metode ujinya ada di <a href="#ujilab">Uji laboratorium</a>.</p>` : `<p class="muted">Belum ada data mutu khas untuk produk ini. Lihat <a href="#ujilab">Uji laboratorium</a> untuk parameter yang umum diuji.</p>`}
+      ${spec ? `<div class="table-wrap plain"><table class="simple-table"><thead><tr><th>Parameter</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody>${spec.map(([a, b, k]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="small">${k ? srcRefs(k) : `<span class="muted">dihitung dari rumus kimia</span>`}</td></tr>`).join("")}</tbody></table></div><p class="small muted">${spec.some((r) => r[2] === "platts") ? "Angka S&amp;P Global Platts adalah spesifikasi acuan pasar untuk satu kelas (mis. Peak Downs, Low Vol PCI, kokas 62/60), bukan batas wajib; batubara lain bisa berbeda. " : ""}${spec.some((r) => r[2] === "kira") ? "Baris bersumber \"Perkiraan penyusun\" belum punya rujukan tunggal. " : ""}Metode ujinya ada di <a href="#ujilab">Uji laboratorium</a>.</p>` : `<p class="muted">Belum ada data mutu khas untuk produk ini. Lihat <a href="#ujilab">Uji laboratorium</a> untuk parameter yang umum diuji.</p>`}
       <h2 class="h-sec" id="fk-hs">Kode HS dan alasannya</h2>
       <div class="card">${chain.length ? `<ol class="fk-path">${chain.map((k) => `<li><a class="code-pill" href="#kode/${k}">${k.length === 2 ? "Bab " + k : k}</a> ${esc(D.hsDict[k])}</li>`).join("")}</ol>` : `<p><span class="code-pill">${esc(it.hs)}</span></p>`}
         <h5>Alasan</h5><p>${esc(it.h)}</p>
@@ -931,7 +944,7 @@
     const KEY = ["Air lembab (IM)", "Kadar abu", "Zat terbang (VM)", "Belerang total (TS)", "Nilai kalori (GCV)", "CSN / FSI", "Fluiditas Gieseler", "Dilatasi"];
     function draw(q) {
       const rows = D.tests.filter((t) => !q || norm(t.join(" ")).includes(q));
-      $("#labT").innerHTML = `<thead><tr><th>Uji</th><th>ASTM</th><th>ISO</th><th>Satuan / basis</th><th>Kenapa penting</th></tr></thead><tbody>${rows.map((t) => `<tr><td><b>${esc(t[0])}</b>${KEY.includes(t[0]) ? `<span class="lab-hs" title="Dipakai untuk penentuan subpos/pos tarif">HS</span>` : ""}</td><td class="mono small">${esc(t[1])}</td><td class="mono small">${esc(t[2])}</td><td class="small">${esc(t[3])}</td><td class="small">${esc(t[4])}</td></tr>`).join("")}</tbody>`;
+      $("#labT").innerHTML = `<thead><tr><th>Uji</th><th>ASTM</th><th>ISO</th><th>Satuan / basis</th><th>Cara uji (alat, suhu)</th><th>Kenapa penting</th></tr></thead><tbody>${rows.map((t) => `<tr><td><b>${esc(t[0])}</b>${KEY.includes(t[0]) ? `<span class="lab-hs" title="Dipakai untuk penentuan subpos/pos tarif">HS</span>` : ""}</td><td class="mono small">${esc(t[1])}</td><td class="mono small">${esc(t[2])}</td><td class="small">${esc(t[3])}</td><td class="small">${esc(t[5] || "—")}</td><td class="small">${esc(t[4])}</td></tr>`).join("")}</tbody>`;
       linkify($("#labT tbody"));
     }
     $("#labQ").addEventListener("input", (e) => draw(norm(e.target.value.trim())));
@@ -1102,6 +1115,8 @@
     const n = e.target.closest && e.target.closest("g[data-item], g[data-proc]");
     if (n) { e.preventDefault(); n.dataset.item ? openItem(n.dataset.item) : openProc(n.dataset.proc); }
   });
+  $$("[data-src]").forEach((el) => { el.classList.add("no-term"); el.insertAdjacentHTML("afterbegin", `<b>Sumber:</b> ${srcRefs(el.dataset.src)}. `); });
+  $("#srcList").innerHTML = Object.entries(SRC).map(([k, [l, full, url]]) => `<li id="src-${k}"><b>${esc(l)}</b>: ${esc(full)}${url ? ` <a href="${url}" target="_blank" rel="noopener">tautan</a>` : ""}</li>`).join("");
   watch($("#main")); watch(dBody);
   window.APP = { show, route, PAGE, ORDER, current: () => current };
   route();

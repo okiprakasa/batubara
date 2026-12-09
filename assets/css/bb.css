@@ -295,3 +295,34 @@ a.code-pill:hover, button.code-pill:hover { border-color: var(--accent); }
 .toc ol.toc-letters li a { color: var(--pc); background: color-mix(in srgb, var(--pc) 12%, transparent); }
 .toc ol.toc-letters li a:hover { background: color-mix(in srgb, var(--pc) 25%, transparent); }
 .toc ol.toc-letters li a.on { background: var(--pc); color: #fff; }
+
+/* ---------- baris sumber ---------- */
+.src { font-size: .8rem; color: var(--muted); margin: 8px 0 14px; line-height: 1.5; }
+.src b { color: var(--ink); font-weight: 650; }
+.src-ref { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 2px; white-space: nowrap; }
+.src-ref:hover { color: var(--pc); }
+td .src-ref { white-space: normal; }
+.bb-src-list { padding-left: 1.6em; display: grid; gap: 8px; }
+.bb-src-list li { scroll-margin-top: calc(var(--top-h) + 20px); }
+.bb-src-list li:target { background: color-mix(in srgb, var(--pc) 12%, transparent); border-radius: 6px; outline: 4px solid color-mix(in srgb, var(--pc) 12%, transparent); }
+.bv-how { font-size: .9rem; background: var(--bg-alt); border-radius: 8px; padding: 8px 12px; margin: 0 0 8px; }
+.bv-side > .bv-how { grid-column: 1 / -1; }
+.bv-side > .src { grid-column: 1 / -1; margin: 0; }
+.bv-steps td { vertical-align: top; font-size: .88rem; }
+.bv-steps td:first-child { white-space: nowrap; }
+
+/* ---------- kimia singkat ---------- */
+.kc-fig svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.kc-fig { overflow-x: auto; }
+.kc-fig svg { min-width: 600px; }
+.kc-C { fill: #2b2e33; }
+.kc-O { fill: #d9822b; }
+.kc-H { fill: #4f8fcf; }
+.kc-bond { stroke: var(--muted); stroke-width: 2; fill: none; }
+.kc-ar { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.kc-sheet { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: var(--ink); stroke-width: 1.6; }
+.kc-arrow { stroke: currentColor; stroke-width: 2; fill: none; }
+.kc-t { font-size: 13px; fill: var(--muted); }
+.kc-h { font-size: 14px; font-weight: 700; fill: var(--ink); }
+:root[data-theme="dark"] .kc-C { fill: #cfc9bf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kc-C { fill: #cfc9bf; } }
