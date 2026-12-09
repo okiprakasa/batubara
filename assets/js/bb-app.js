@@ -655,16 +655,8 @@
     cols.forEach((c, l) => { const off = (H - c.length * ROWH) / 2; c.forEach((i, j) => { X[i] = xs[l]; Y[i] = off + j * ROWH + 7; }); });
     const wOf = (n) => (n.id.startsWith("@") ? PW : BW);
     const uid = "bg" + (++bagUid);
-    /* warna = warna klaster; proses ikut klaster mayoritas hasilnya, bahan luar abu-abu */
-    const EXT_C = "#8a8f98";
-    const kOf = (i) => { const n = nodes[i].id; return n.startsWith("!") || n.startsWith("@") ? null : (IT[n] || {}).k; };
-    const COL = nodes.map((n, i) => { const kk = kOf(i); return n.id.startsWith("!") ? EXT_C : kk ? CL[kk].c : null; });
-    nodes.forEach((n, i) => {
-      if (!n.id.startsWith("@")) return;
-      const cnt = {}; [...n.outs, ...n.ins].forEach((j, r) => { const kk = kOf(j); if (kk) cnt[kk] = (cnt[kk] || 0) + (r < n.outs.length ? 10 : 1); });
-      const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || k;
-      COL[i] = best ? CL[best].c : EXT_C;
-    });
+    let ci = 0;
+    const COL = []; cols.flat().forEach((i) => { COL[i] = nodes[i].id.startsWith("!") ? "#8a8f98" : BAG_PAL[ci++ % BAG_PAL.length]; });
     const marks = {};
     let edges = "", boxes = "", defs = "";
     E.forEach(([a, b], e) => {
@@ -696,6 +688,7 @@
   }
   /* sorotan arah saat kursor di atas kotak bagan */
   let bagUid = 0;
+  const BAG_PAL = ["#7c3aed", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#059669", "#c026d3", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#db2777", "#b45309", "#0284c7"];
   const HINT0 = "Arahkan kursor (atau tekan Tab) ke sebuah kotak: jalur asal (hulu) dan hasilnya (hilir) menyala, dan garisnya bergerak searah alur.";
   const bagHint = () => `<p class="bg-hint small no-term" aria-live="polite">${HINT0}</p>`;
   function bagHL(svg, n) {
@@ -740,7 +733,7 @@
     const box = $("#cluBagan");
     box.innerHTML = `<div class="bb-bagan-head"><h2 class="h-sec" id="bagan-${k}">${esc(c.name)}</h2><span class="clu-pos">${esc(c.pos)}</span></div>
       <p>${esc(c.desc)}</p>
-      <div class="bb-legend"><span><i style="background:${tint(c.c)};border-color:${c.c}"></i>Produk klaster ini</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed"></i>Produk dari klaster lain (warna klasternya, garis putus-putus)</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed;border-radius:8px"></i>Proses (lonjong, warna klaster hasilnya)</span><span><i style="background:linear-gradient(90deg,${CL.kokas.c},${CL.ter.c});border:0;height:4px;align-self:center"></i>Garis: warna asal → warna tujuan</span></div>${clLegend()}
+      <div class="bb-legend"><span><i style="background:linear-gradient(90deg,#ede4fd,#dbe7fd,#d5f0ec);border-color:#7c3aed"></i>Produk klaster ini (tiap kotak berwarna sendiri)</span><span><i style="background:var(--surface);border-color:#2563eb;border-style:dotted"></i>Bahan dari klaster lain</span><span><i style="background:linear-gradient(90deg,#fde7c8,#cdeef5,#f8d3e4);border-color:#d97706;border-style:dashed;border-radius:8px"></i>Proses</span><span><i style="background:linear-gradient(90deg,#7b3fa0,#a8741a);border:0;height:4px;align-self:center"></i>Garis: warna asal → warna tujuan</span></div>
       ${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(k)}</div>
       <p class="small muted">Bagan bisa digeser ke samping di layar kecil. Klik kotak untuk detail.</p>
       <h3 class="h-card">Semua produk klaster ini</h3>
@@ -820,9 +813,9 @@
       </div>
       <nav class="fk-toc" aria-label="Bagian fokus produk"><a href="#fk-asal">Asal-usul</a><a href="#fk-proses">Proses</a><a href="#fk-mutu">Mutu khas</a><a href="#fk-hs">Kode HS</a><a href="#fk-lanjut">Produk lanjutan</a></nav>
       <h2 class="h-sec" id="fk-asal">Asal-usul: dari batubara mentah sampai ${esc(it.n)}</h2>
-      ${lin.length ? `${clLegend()}${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
+      ${lin.length ? `${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
       <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
-      ${steps.length && !lin.length ? clLegend() : ""}
+      ${steps.length ? clLegend() : ""}
       ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
       <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
       ${spec ? `<div class="table-wrap plain"><table class="simple-table"><thead><tr><th>Parameter</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody>${spec.map(([a, b, k]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="small">${k ? srcRefs(k) : `<span class="muted">dihitung dari rumus kimia</span>`}</td></tr>`).join("")}</tbody></table></div><p class="small muted">${spec.some((r) => r[2] === "platts") ? "Angka S&amp;P Global Platts adalah spesifikasi acuan pasar untuk satu kelas (mis. Peak Downs, Low Vol PCI, kokas 62/60), bukan batas wajib; batubara lain bisa berbeda. " : ""}${spec.some((r) => r[2] === "kira") ? "Baris bersumber \"Perkiraan penyusun\" belum punya rujukan tunggal. " : ""}Metode ujinya ada di <a href="#ujilab">Uji laboratorium</a>.</p>` : `<p class="muted">Belum ada data mutu khas untuk produk ini. Lihat <a href="#ujilab">Uji laboratorium</a> untuk parameter yang umum diuji.</p>`}
