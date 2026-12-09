@@ -6,9 +6,9 @@
   <title>Peta Produk Batubara: dari pembentukan, mutu, sampai produk hilir dan kode HS</title>
   <meta name="description" content="Panduan interaktif untuk orang awam: batubara dari rawa purba, peringkat dan mutu, sampling dan uji laboratorium, pohon industri produk hilir, sampai analisis kode HS (BTKI 2022).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 40 L18 18 L36 9 L54 20 L57 42 L40 56 L18 54 Z' fill='%232b2e33'/%3E%3Cpath d='M18 18 L36 9 L34 28 Z' fill='%23555a62'/%3E%3Cpath d='M36 9 L54 20 L34 28 Z' fill='%23434850'/%3E%3Cpath d='M34 28 L57 42 L40 56 Z' fill='%231d1f23'/%3E%3Cpath d='M10 40 L34 28 L18 54 Z' fill='%23383c42'/%3E%3Cpath d='M30 50 C26 44 32 40 31 34 C37 38 40 44 36 50 Z' fill='%23f28a1e'/%3E%3Cpath d='M32 50 C30 47 33 45 33 42 C35 44 36 47 34 50 Z' fill='%23fbd34d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/shell.css?v=4">
-  <link rel="stylesheet" href="assets/css/bb.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/shell.css?v=5">
+  <link rel="stylesheet" href="assets/css/bb.css?v=5">
   <script>try{var t=localStorage.getItem("bb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
         <kbd class="kbd" aria-hidden="true">/</kbd>
         <div class="search-results" id="gResults" role="listbox" hidden></div>
       </div>
+      <nav class="top-nav" id="topNav" aria-label="Pindah bab"></nav>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
       </button>
@@ -68,7 +69,7 @@
         </div>
 
         <h2 class="h-sec">Alur belajar</h2>
-        <p class="small muted">Urutan di bawah sama dengan menu kiri. Bab yang sudah dibuka diberi tanda ✓.</p>
+        <p class="small muted">Urutan di bawah sama dengan menu kiri.</p>
         <div class="journey" id="journey"></div>
 
         <h2 class="h-sec">Cara memakai situs ini</h2>
@@ -102,10 +103,11 @@
         <header class="page-head">
           <p class="eyebrow" data-auto-eb></p>
           <h1>Dari rawa purba menjadi batubara</h1>
-          <p class="lead">Batubara adalah batuan yang terbakar: sisa tumbuhan yang terkubur jutaan tahun, dipanaskan dan ditekan bumi, sampai kaya karbon. Makin lama dan makin dalam prosesnya, makin tinggi "peringkat"-nya.</p>
+          <p class="lead">Batubara adalah batuan yang bisa terbakar: sisa tumbuhan yang terkubur jutaan tahun. Panas dan tekanan bumi perlahan memeras keluar air, oksigen, dan hidrogen, sehingga yang tertinggal makin banyak karbonnya. Karbon tidak ditambah; unsur lain yang pergi. Makin lama dan makin dalam prosesnya, makin tinggi "peringkat"-nya.</p>
           <ul class="tldr">
             <li>Dua tahap: penggambutan (biokimia) lalu pembatubaraan (geokimia).</li>
             <li>Deretnya: gambut → lignit → subbitumen → bitumen → antrasit. Makin tinggi peringkat, karbon dan nilai kalori naik; air dan zat terbang turun.</li>
+            <li>Kadar karbon naik bukan karena karbon bertambah, tetapi karena oksigen dan hidrogen keluar sebagai air, CO2, dan metana.</li>
             <li>Batubara Indonesia umumnya berumur Tersier dan berperingkat rendah–menengah (lignit sampai bitumen).</li>
           </ul>
         </header>
@@ -115,6 +117,17 @@
 
         <h2 class="h-sec"><span class="step-dot">2</span> Pembatubaraan: gambut menjadi batubara</h2>
         <p>Gambut lalu tertimbun pasir dan lumpur. Makin dalam terkubur, suhu dan tekanan naik. Air dan gas (CO2, metana) terperas keluar, sementara karbon tertinggal. Proses geokimia ini disebut <b>pembatubaraan</b>. Tiga faktornya: <b>suhu</b>, <b>tekanan</b>, dan <b>waktu geologi</b>. Bila panas dan tekanan terus naik (metamorfosis lanjut), karbon bisa menjadi <a href="#klaster/karbon">grafit alam</a>.</p>
+
+        <h2 class="h-sec">Kenapa makin lama makin kaya karbon?</h2>
+        <p>Tumbuhan tersusun dari <b>selulosa</b> dan <b>lignin</b>: kerangka karbon yang banyak "digantungi" atom oksigen dan hidrogen. Kayu kering kira-kira hanya separuh karbon; hampir separuh sisanya oksigen. Selama jutaan tahun terkubur, panas bumi (umumnya 50–200 °C, jauh di bawah suhu menyala) memutus ikatan yang lemah. Potongan yang lepas berupa molekul kecil:</p>
+        <ul class="tight">
+          <li><b>Air (H2O)</b>: oksigen dan hidrogen keluar bersama. Ini yang paling awal, sejak tahap gambut.</li>
+          <li><b>Karbon dioksida (CO2)</b>: oksigen keluar, ikut membawa sedikit karbon.</li>
+          <li><b>Metana (CH4)</b>: hidrogen keluar; dominan di peringkat bitumen ke atas. Metana yang tertahan di lapisan inilah gas metana batubara (CBM).</li>
+        </ul>
+        <p>Tiap molekul yang lepas membawa lebih banyak oksigen dan hidrogen daripada karbon, sehingga yang tertinggal makin padat karbon. Atom karbon sisa lalu saling bertaut menjadi cincin aromatik yang makin besar dan rapat; itu sebabnya batubara peringkat tinggi lebih keras, mengkilap, dan zat terbangnya rendah. Seperti buah yang dikeringkan menjadi manisan: gulanya tidak ditambah, airnya yang pergi.</p>
+        <figure class="card" id="chEl"></figure>
+        <p class="small muted">Komposisi unsur basis kering bebas abu (daf), kisaran kasar dari berbagai sumber. Perubahan ini berlangsung terus-menerus, bukan tiba-tiba; batas antar peringkat adalah garis yang dibuat manusia di sepanjang perubahan itu.</p>
 
         <h2 class="h-sec">Tangga peringkat</h2>
         <p class="small muted">Geser pilihan untuk membandingkan sifat tiap peringkat. Angka adalah kisaran kasar untuk belajar; tiap sumber memberi batas sedikit berbeda.</p>
@@ -179,7 +192,8 @@
         </div>
 
         <h2 class="h-sec">Basis analisis: angka yang sama, wadah berbeda</h2>
-        <p>Bayangkan menimbang isi koper. "As received" menimbang koper lengkap dengan semua air. "Air dried" setelah koper diangin-anginkan. "Dry" tanpa air sama sekali. "Dry ash free" juga tanpa abu, tinggal bagian organiknya. Karena penyebutnya berbeda, persentase yang sama bisa berubah jauh. Pilih basis di bawah untuk melihat bagian mana yang dihitung.</p>
+        <p>Bayangkan menimbang isi koper. "As received" menimbang koper lengkap dengan semua air. "Air dried" setelah koper diangin-anginkan. "Dry" tanpa air sama sekali. "Dry ash free" juga tanpa abu. "Dry mineral matter free" hanya bagian organiknya. Karena penyebutnya berbeda, persentase yang sama bisa berubah jauh.</p>
+        <p>Bagan di bawah memakai contoh batubara nyata (TM 28 % ar; IM 15 %, abu 5 %, zat terbang 40 %, belerang 0,3 % adb). Kolom kiri adalah isi sampel; panah kanan menunjukkan bagian yang dihitung oleh tiap basis. Klik panah atau tombol basis untuk melihat angkanya.</p>
         <div class="card" id="basisViz"></div>
         <div class="table-wrap plain">
           <table class="simple-table">
@@ -597,6 +611,26 @@
         </div>
       </section>
 
+      <!-- ===================================================== FOKUS -->
+      <section class="page wide" id="fokus" data-part="Tools" data-short="Fokus satu produk" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Tools</p>
+          <h1>Fokus produk: semua tentang satu produk</h1>
+          <p class="lead">Pilih satu produk untuk melihat asal-usulnya (bagan dari batubara mentah), setiap proses yang dilalui, mutu khasnya, kode HS beserta jalurnya di BTKI dan alasannya, serta produk lanjutannya.</p>
+        </header>
+        <div class="fk-picker">
+          <label class="fk-field"><span>Cari nama produk</span>
+            <input type="search" id="fkSearch" list="fkList" placeholder="ketik: kokas, pek, metanol, briket…" autocomplete="off">
+            <datalist id="fkList"></datalist>
+          </label>
+          <label class="fk-field"><span>atau pilih dari daftar</span>
+            <select id="fkSelect" aria-label="Pilih produk"></select>
+          </label>
+        </div>
+        <div class="fk-quick" id="fkQuick" role="group" aria-label="Pilihan cepat"></div>
+        <div id="fkOut" class="fk-out" aria-live="polite"></div>
+      </section>
+
       <!-- ===================================================== GLOSARIUM -->
       <section class="page" id="glosarium" data-part="Tools" data-short="Glosarium" hidden>
         <header class="page-head">
@@ -658,7 +692,8 @@
 
   <div id="tipLayer" class="tip-layer"></div>
 
-  <script src="assets/js/bb-data.js?v=4"></script>
-  <script src="assets/js/bb-app.js?v=4"></script>
+  <script src="assets/js/bb-data.js?v=5"></script>
+  <script src="assets/js/bb-app.js?v=5"></script>
+  <script src="assets/js/bb-dokumen.js?v=1"></script>
 </body>
 </html>

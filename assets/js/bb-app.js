@@ -54,13 +54,12 @@
   let num = 0;
   pages.forEach((p) => {
     const part = p.dataset.part || "";
-    PAGE[p.id] = { id: p.id, el: p, part, short: p.dataset.short || $("h1", p).textContent, title: $("h1", p).textContent, n: ++num };
+    PAGE[p.id] = { id: p.id, el: p, part, short: p.dataset.short || $("h1", p).textContent, title: $("h1", p).textContent, n: ++num, ch: /^[A-Z] ·/.test(part) };
     const eb = $(".eyebrow[data-auto-eb]", p);
     if (eb && /^[A-Z] ·/.test(part)) eb.textContent = `Bagian ${part.charAt(0)} · Bab ${num}`;
   });
   const ORDER = pages.map((p) => p.id);
   const pkOf = (part) => (part === "Overview" ? "mulai" : part === "Tools" ? "alat" : part === "Appendix" ? "lampiran" : part.charAt(0).toLowerCase());
-  const visited = new Set(store.get("bb-visited", []));
   const side = $("#sidebar");
 
   function drawSide() {
@@ -72,7 +71,7 @@
         part = P.part;
         html += `<p class="side-part" data-pk="${pkOf(part)}">${part}</p><ol class="side-list" data-pk="${pkOf(part)}">`;
       }
-      html += `<li><a href="#${id}" data-page="${id}"><span class="side-n">${P.n}</span><span class="side-t">${P.short}</span>${visited.has(id) ? `<span class="side-check" aria-label="sudah dibuka">✓</span>` : ""}</a>`;
+      html += `<li><a href="#${id}" data-page="${id}"><span class="side-n">${P.n}</span><span class="side-t">${P.short}</span></a>`;
       if (id === "pohon") html += `<ol class="side-sub">${Object.entries(CL).map(([k, c]) => `<li><a href="#klaster/${k}" data-clu-nav="${k}">${esc(c.name)}</a></li>`).join("")}</ol>`;
       html += `</li>`;
     });
@@ -96,14 +95,13 @@
       document.body.dataset.part = pkOf(P.part);
       const so = document.getElementById("gResults"); if (so) so.hidden = true;
       document.title = (id === "mulai" ? "" : P.short.replace(/&amp;/g, "&") + " · ") + "Peta Produk Batubara";
-      if (!visited.has(id)) { visited.add(id); store.set("bb-visited", [...visited]); }
-      drawSide();
       $$("a[data-page]", side).forEach((a) => a.classList.toggle("active", a.dataset.page === id));
       drawPager();
       if (INIT[id] && !inited[id]) { inited[id] = true; INIT[id](); }
       if (id === "mulai") drawJourney();
       if (!P.linked) { P.linked = true; linkify(P.el); }
       window.scrollTo({ top: 0, behavior: "instant" });
+      document.dispatchEvent(new CustomEvent("pagechange", { detail: { id } }));
     }
     setMenu(false);
   }
@@ -111,6 +109,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     if (h.startsWith("klaster/")) { show("pohon"); selectCluster(h.slice(8)); markClu(h.slice(8)); return; }
     if (h.startsWith("kode/")) { show("kamus"); selectCode(h.slice(5)); return; }
+    if (h.startsWith("fokus/")) { show("fokus"); selectFokus(h.slice(6)); return; }
     if (h.startsWith("produk/")) { const id = h.slice(7); if (IT[id]) { if (!current) show("mulai"); openItem(id); } return; }
     markClu(null);
     if (PAGE[h]) show(h);
@@ -164,7 +163,7 @@
   function drawJourney() {
     const groups = {};
     ORDER.filter((id) => id !== "mulai" && PAGE[id].part !== "Appendix").forEach((id) => { (groups[PAGE[id].part] = groups[PAGE[id].part] || []).push(id); });
-    $("#journey").innerHTML = Object.entries(groups).map(([part, ids]) => `<div><p class="j-part">${part}</p><div class="j-list">${ids.map((id) => `<a class="j-item" href="#${id}"><span class="j-n">${PAGE[id].n}</span><span><b>${PAGE[id].short}${visited.has(id) ? " ✓" : ""}</b><span class="j-d">${DESC[id] || ""}</span></span></a>`).join("")}</div></div>`).join("");
+    $("#journey").innerHTML = Object.entries(groups).map(([part, ids]) => `<div><p class="j-part">${part}</p><div class="j-list">${ids.map((id) => `<a class="j-item" href="#${id}"><span class="j-n">${PAGE[id].n}</span><span><b>${PAGE[id].short}</b><span class="j-d">${DESC[id] || ""}</span></span></a>`).join("")}</div></div>`).join("");
     $("#homeStats").textContent = `${Object.keys(IT).length} produk · ${Object.keys(PR).length} proses · ${Object.keys(D.hsDict).length} entri Kamus HS · ${D.glos.length} istilah · ${D.tests.length} uji laboratorium`;
   }
 
@@ -173,7 +172,7 @@
      ===================================================== */
   const dlg = $("#detail"), dBody = $("#detailBody");
   function allFlows() { return Object.values(D.flows).flat(); }
-  function procOf(node) { return node.startsWith("@") ? node.slice(1).split("#")[0] : null; }
+  function procOf(node) { return node.startsWith("@") ? node.slice(1).split(/[#|]/)[0] : null; }
   function makersOf(id) {
     // [{p: proses, ins: [bahan]}]
     const F = allFlows(), res = {};
@@ -219,7 +218,7 @@
       <h3>Alasan kode</h3><p>${esc(it.h)}</p>
       ${mk.length ? `<h3>Dibuat dari</h3><div class="dd-flow">${mk.map((m) => m.p.startsWith("!") ? `<div>${esc(m.p.slice(1))}</div>` : `<div>${procLink(m.p)} dari <span class="chips-row" style="display:inline-flex">${m.ins.map(chip).join(" ")}</span></div>`).join("")}</div>` : ""}
       ${us.length ? `<h3>Diolah menjadi</h3><div class="dd-flow">${us.map((u) => u.p === "~" ? `<div class="chips-row">${u.outs.map(chip).join(" ")}</div>` : `<div>${procLink(u.p)} → <span class="chips-row" style="display:inline-flex">${u.outs.map(chip).join(" ")}</span></div>`).join("")}</div>` : ""}
-      <p style="margin-top:16px"><a class="btn small" href="#klaster/${it.k}">Lihat di pohon industri</a></p>
+      <p style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="#fokus/${it.id}">Fokus produk ini</a><a class="btn small" href="#klaster/${it.k}">Lihat di pohon industri</a></p>
     </div>`;
     linkify(dBody);
     if (!dlg.open) dlg.showModal();
@@ -252,7 +251,7 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-item]"); if (a) { e.preventDefault(); closeTips(); openItem(a.dataset.item); return; }
     const p = e.target.closest("[data-proc]"); if (p) { e.preventDefault(); closeTips(); openProc(p.dataset.proc); return; }
-    const k = e.target.closest('a[href^="#kode/"], a[href^="#klaster/"], a.btn[href^="#"]'); if (k && dlg.open) dlg.close();
+    const k = e.target.closest('a[href^="#kode/"], a[href^="#klaster/"], a[href^="#fokus/"], a.btn[href^="#"]'); if (k && dlg.open) dlg.close();
   });
 
   /* =====================================================
@@ -268,25 +267,31 @@
   const words = [...TMAP.keys()].sort((a, b) => b.length - a.length);
   const hsKeys = Object.keys(D.hsDict).filter((k) => k.length >= 5 && k !== "2701.1").sort((a, b) => b.length - a.length);
   const TERM_RE = new RegExp(`(?<![\\p{L}\\d])(${hsKeys.map(reEsc).join("|")}|${words.map(reEsc).join("|")})(?![\\p{L}\\d])`, "giu");
-  const SKIP = "a,button,h1,h2,h3,h4,label,select,option,input,textarea,summary,code,kbd,svg,.term,.code-pill,.chip,.tip,.dd-path,.mono,.formula,.res-code,.bb-kt,.qz-opts,.dd-kind,.dd-alias,.bb-gl dt,.side-stats,.pager,.anat";
+  const SKIP = "a,button,h1,h2,h3,h4,label,select,option,input,textarea,summary,code,kbd,svg,.term,.code-pill,.chip,.tip,.dd-path,.formula,.res-code .cd,.bb-kt,.qz-opts,.dd-kind,.bb-gl dt,.pager,.anat-big,.no-term,.crumbs,.toc,.toc-inline,.page-meta,.search-results,.sidebar,.topbar,.side-foot";
+  const keyOf = (sp) => (sp.dataset.g != null ? "g:" + sp.dataset.g : sp.dataset.p ? "p:" + sp.dataset.p : "hs:" + sp.dataset.hs);
+  let linking = false;
   function linkify(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim().length < 2 || (n.parentElement && n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    if (!root) return;
+    linking = true;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim().length < 2 || !n.parentElement || n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     const seen = new Map();
     nodes.forEach((node) => {
-      const block = node.parentElement.closest("p,li,td,dd,figcaption,div") || root;
-      if (!seen.has(block)) seen.set(block, new Set());
+      const block = node.parentElement.closest("p,li,td,dd,figcaption,div,dt") || root;
+      // istilah yang sudah bertaut di blok ini tidak ditautkan lagi (aman bila dijalankan berulang)
+      if (!seen.has(block)) seen.set(block, new Set($$(".term", block).map(keyOf)));
       const used = seen.get(block);
+      const selfEl = node.parentElement.closest("[data-self-term]");
+      const self = selfEl ? selfEl.dataset.selfTerm : null;
       const text = node.nodeValue;
       TERM_RE.lastIndex = 0;
       let m, last = 0, frag = null;
       while ((m = TERM_RE.exec(text))) {
         const raw = m[1];
-        let key, attr;
-        if (D.hsDict[raw]) { key = "hs:" + raw; attr = `data-hs="${raw}"`; }
-        else { const t = TMAP.get(norm(raw)); if (!t) continue; key = t.kind + ":" + t.ref; attr = t.kind === "g" ? `data-g="${t.ref}"` : `data-p="${t.ref}"`; }
-        if (used.has(key)) continue;
-        if (root.dataset && root.dataset.selfTerm === key) continue;
+        let key, an, av;
+        if (D.hsDict[raw]) { key = "hs:" + raw; an = "data-hs"; av = raw; }
+        else { const t = TMAP.get(norm(raw)); if (!t) continue; key = t.kind + ":" + t.ref; an = t.kind === "g" ? "data-g" : "data-p"; av = t.ref; }
+        if (used.has(key) || key === self) continue;
         used.add(key);
         frag = frag || document.createDocumentFragment();
         frag.appendChild(document.createTextNode(text.slice(last, m.index)));
@@ -294,14 +299,27 @@
         span.className = "term" + (key.startsWith("hs:") ? " term-hs" : "");
         span.tabIndex = 0;
         span.setAttribute("role", "button");
-        const [an, av] = attr.split("=");
-        span.setAttribute(an, av.replace(/"/g, ""));
+        span.setAttribute(an, av);
         span.textContent = raw;
         frag.appendChild(span);
         last = m.index + raw.length;
       }
       if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node); }
     });
+    if (obs) obs.takeRecords();
+    linking = false;
+  }
+  // isi yang digambar ulang (kalkulator, tabel, bagan, kuis, dialog) otomatis ikut ditautkan
+  let obs = null, pend = new Set(), lt = 0;
+  function watch(el) {
+    if (!obs) obs = new MutationObserver((ms) => {
+      if (linking) return;
+      ms.forEach((m) => m.addedNodes.forEach((n) => { const e = n.nodeType === 1 ? n : n.parentElement; if (e && !(e.classList && e.classList.contains("term"))) pend.add(e); }));
+      if (!pend.size) return;
+      clearTimeout(lt);
+      lt = setTimeout(() => { const list = [...pend]; pend.clear(); list.filter((e) => e.isConnected && !list.some((o) => o !== e && o.contains(e))).forEach(linkify); }, 40);
+    });
+    obs.observe(el, { childList: true, subtree: true });
   }
 
   const layer = $("#tipLayer");
@@ -328,7 +346,7 @@
     layer.innerHTML = `<div class="tip${c.pinned ? " pinned" : ""}" role="dialog" aria-label="${esc(c.title)}">
       <div class="tip-head">${tipStack.length > 1 ? `<button class="tip-back" type="button" aria-label="Kembali">←</button>` : ""}<div class="tip-titles"><span class="tip-kind">${esc(c.kind)}</span><span class="tip-title">${esc(c.title)}</span>${c.alias ? `<span class="tip-alias">${esc(c.alias)}</span>` : ""}</div><button class="tip-x-btn" type="button" aria-label="Tutup">✕</button></div>
       <div class="tip-body">${c.body}</div><div class="tip-actions">${c.actions || ""}</div></div>`;
-    const body = $(".tip-body", layer); body.dataset.selfTerm = c.key; linkify(body);
+    const body = $(".tip-body", layer); body.dataset.selfTerm = c.key; linkify(body); obs && obs.takeRecords();
     const tip = $(".tip", layer);
     if (!isSheet() && tipAnchor) {
       const r = tipAnchor.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
@@ -492,32 +510,83 @@
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; draw(); } });
     draw();
   }
+  function initKarbon() {
+    const R = [["Kayu (bahan asal)", 50, 6, 43, 1], ["Gambut", 57, 5.5, 35, 2.5], ["Lignit", 69, 5, 24, 2], ["Subbitumen", 75, 5, 18, 2], ["Bitumen", 84, 5.3, 8.5, 2.2], ["Antrasit", 93, 3, 2.5, 1.5]];
+    const C = [["Karbon (C)", "#2b2e33"], ["Hidrogen (H)", "#4f8fcf"], ["Oksigen (O)", "#d9822b"], ["N + S", "#a8a29a"]];
+    $("#chEl").innerHTML = `<h3 class="h-card">Komposisi unsur dari kayu sampai antrasit</h3>
+      <div class="el-rows">${R.map(([n, ...v]) => `<div class="el-row"><b>${n}</b><div class="el-bar">${v.map((x, i) => `<i style="flex:${x};background:${C[i][1]}" title="${C[i][0]} ${fmt(x, 1)} %">${x >= 8 ? fmt(x, 0) + " %" : ""}</i>`).join("")}</div></div>`).join("")}</div>
+      <div class="bs-leg" style="margin-top:8px">${C.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>
+      <div class="el-out"><div><b>Yang keluar</b><span>H2O · CO2 · CH4</span></div><div><b>Yang tertinggal</b><span>kerangka karbon aromatik yang makin rapat</span></div><div><b>Akibatnya</b><span>karbon %, nilai kalori naik; zat terbang, air turun</span></div></div>`;
+  }
   function initBasis() {
     const box = $("#basisViz");
-    // contoh: TM 28 % ar; adb: IM 15, abu 5, VM 40, FC 40, S 0,3
+    // contoh (adb): IM 15, abu 5, zat terbang 40, karbon tetap 40, belerang 0,3; TM 28 % ar
     const TM = 28, IM = 15, A = 5, V = 40, F = 40, S = 0.3;
     const f = (100 - TM) / (100 - IM);
-    const ar = { fm: TM - IM * f, im: IM * f, a: A * f, v: V * f, fc: F * f };
-    const MM = (1.08 * A + 0.55 * S) * f;
-    const parts = [["fm", "Air bebas", "#7fb2d9"], ["im", "Air lembab", "#3f7fb3"], ["a", "Abu / mineral", "#a8a29a"], ["v", "Zat terbang", "#d9822b"], ["fc", "Karbon tetap", "#2b2e33"]];
-    const B = { ar: ["fm", "im", "a", "v", "fc"], adb: ["im", "a", "v", "fc"], db: ["a", "v", "fc"], daf: ["v", "fc"], dmmf: ["v", "fc"] };
+    const MM = 1.08 * A + 0.55 * S;            // bahan mineral (Parr), adb
+    const FCd = ((F - 0.15 * S) / (100 - (IM + 1.08 * A + 0.55 * S))) * 100;
+    const VOMa = 100 - IM - MM - (F - 0.15 * S); // zat terbang organik, adb
+    const VMMa = V - VOMa;                        // bahan mineral terbang, adb
+    const ar = { fm: TM - IM * f, im: IM * f, a: A * f, vmm: VMMa * f, vom: VOMa * f, fc: F * f };
+    const ROWS = [
+      ["fm", "Air bebas (permukaan)", "#8fb8de", "free / surface moisture"],
+      ["im", "Air lembab (IM, residual)", "#5b8fc7", "inherent / residual moisture"],
+      ["a", "Abu", "#c98a5e", "ash"],
+      ["vmm", "Bahan mineral terbang", "#a9744f", "volatile mineral matter"],
+      ["vom", "Zat terbang organik", "#6b6e73", "volatile organic matter"],
+      ["fc", "Karbon tetap", "#2f3136", "fixed carbon"]
+    ];
+    const BASES = [
+      ["ar", "As received (ar)", "fm"], ["adb", "Air dried (adb)", "im"], ["db", "Dry (db)", "a"], ["daf", "Dry ash free (daf)", "vmm"], ["dmmf", "Dry mineral matter free (dmmf)", "vom"]
+    ];
+    const keysFrom = (k) => ROWS.slice(ROWS.findIndex((r) => r[0] === k)).map((r) => r[0]);
     let cur = "ar";
+    function svg() {
+      const H = {}, Y = {}; let y = 10;
+      ROWS.forEach(([k]) => { H[k] = Math.max(32, ar[k] * 4.4); Y[k] = y; y += H[k]; });
+      const bot = y, X1 = 34, X2 = 176, X3 = 400, XV = 412, XA = 466, STEP = 58, W = XA + STEP * BASES.length + 10;
+      const inc = keysFrom(BASES.find((b) => b[0] === cur)[2]);
+      const op = (k) => (inc.includes(k) ? 1 : 0.18);
+      let g = `<rect x="0" y="10" width="${X1 - 4}" height="${bot - 10}" rx="4" fill="#3b2a4a"/><text x="${X1 / 2 - 2}" y="${(10 + bot) / 2}" transform="rotate(-90 ${X1 / 2 - 2} ${(10 + bot) / 2})" text-anchor="middle" class="bv-tw" font-weight="700">Sampel batubara</text>`;
+      const grp = [["Kadar air total (TM)", ["fm", "im"], "#3f6fa8"], ["Bahan mineral", ["a", "vmm"], "#8a5a3a"], ["Bahan organik (batubara murni)", ["vom", "fc"], "#1f2023"]];
+      grp.forEach(([n, ks, c]) => { const y0 = Y[ks[0]], h = ks.reduce((t, k) => t + H[k], 0); const o = Math.max(...ks.map(op)); const ln = wrap(n, 18); g += `<g opacity="${o}"><rect x="${X1}" y="${y0}" width="${X2 - X1 - 4}" height="${h - 2}" rx="4" fill="${c}"/>${ln.map((t, j) => `<text x="${(X1 + X2) / 2 - 2}" y="${y0 + h / 2 + 4 + (j - (ln.length - 1) / 2) * 15}" text-anchor="middle" class="bv-tw">${esc(t)}</text>`).join("")}</g>`; });
+      ROWS.forEach(([k, n, c, en]) => { g += `<g opacity="${op(k)}"><rect x="${X2}" y="${Y[k]}" width="${X3 - X2}" height="${H[k] - 2}" rx="3" fill="${c}"/><text x="${X2 + 10}" y="${Y[k] + H[k] / 2 - (H[k] > 44 ? 3 : -4)}" class="bv-tw">${esc(n)}</text>${H[k] > 44 ? `<text x="${X2 + 10}" y="${Y[k] + H[k] / 2 + 13}" class="bv-tw bv-en">${esc(en)}</text>` : ""}<text x="${X3 - 8}" y="${Y[k] + H[k] / 2 + 4}" text-anchor="end" class="bv-tw bv-num">${fmt(ar[k], 1)} %</text></g>`; });
+      const vy = Y.vmm, vh = H.vmm + H.vom;
+      g += `<g opacity="${Math.max(op("vmm"), op("vom"))}"><rect x="${XV - 8}" y="${vy}" width="${XA - XV - 16}" height="${vh - 2}" rx="3" fill="#56514c"/><text x="${(XV + XA) / 2 - 12}" y="${vy + vh / 2}" transform="rotate(-90 ${(XV + XA) / 2 - 12} ${vy + vh / 2})" text-anchor="middle" class="bv-tw">Zat terbang (VM)</text></g>`;
+      BASES.forEach(([b, n, from], i) => {
+        const x = XA + 18 + i * STEP, y0 = Y[from], on = b === cur;
+        g += `<g class="bv-arrow${on ? " on" : ""}" data-b="${b}" role="button" tabindex="0" aria-label="Basis ${esc(n)}">
+          <rect x="${x - 20}" y="${y0 - 6}" width="40" height="${bot - y0 + 12}" fill="transparent"/>
+          <path d="M${X3 + 2},${y0} H${x}" class="bv-dash"/>
+          <path d="M${x},${y0} V${bot}" class="bv-line" marker-end="url(#bvA)" marker-start="url(#bvA)"/>
+          <text x="${x + 13}" y="${bot - 8}" transform="rotate(-90 ${x + 13} ${bot - 8})" class="bv-lab">${esc(n)}</text></g>`;
+      });
+      return `<svg viewBox="0 0 ${W} ${bot + 12}" width="${W}" role="img" aria-label="Bagan komponen sampel batubara dan basis analisis"><defs><marker id="bvA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${g}</svg>`;
+    }
+    function table() {
+      const inc = keysFrom(BASES.find((b) => b[0] === cur)[2]);
+      const tot = inc.reduce((t, k) => t + ar[k], 0);
+      const v = {}; inc.forEach((k) => (v[k] = (ar[k] / tot) * 100));
+      if (cur === "dmmf") { v.vom = 100 - FCd; v.fc = FCd; }
+      const rows = ROWS.filter((r) => inc.includes(r[0])).map(([k, n, c]) => `<tr><td><i class="bv-sw" style="background:${c}"></i>${n}</td><td class="v">${fmt(v[k], 2)} %</td></tr>`).join("");
+      const vm = (v.vmm || 0) + (v.vom || 0);
+      const tm = inc.includes("fm") ? `<tr class="sum"><td>Kadar air total (air bebas + air lembab)</td><td class="v">${fmt(v.fm + v.im, 2)} %</td></tr>` : "";
+      const note = { ar: "Semua isi sampel seperti saat diterima. Dasar kontrak dagang (GAR, NAR).", adb: "Air bebas sudah hilang saat dikeringkan di udara; ini basis hasil laboratorium. Perhatikan angkanya kembali ke data CoA: IM 15, abu 5, VM 40, FC 40.", db: "Semua air dikeluarkan. Abu masih dihitung.", daf: "Air dan abu dikeluarkan. Zat terbang di sini masih memuat bahan mineral terbang.", dmmf: "Air dan seluruh bahan mineral dikeluarkan (rumus Parr). Basis zat terbang di Catatan Subpos 1 dan 2 Bab 27." }[cur];
+      return `<table class="cv-table bv-table"><thead><tr><th>Komponen pada basis ${cur}</th><th>%</th></tr></thead><tbody>${rows}${tm}${inc.includes("vom") && inc.includes("vmm") ? `<tr class="sum"><td>Zat terbang (mineral + organik)</td><td class="v">${fmt(vm, 2)} %</td></tr>` : ""}</tbody></table><p class="small">${note}</p>`;
+    }
     function draw() {
-      const inc = B[cur];
-      const val = { ...ar }; if (cur === "dmmf") { val.a = MM; }
-      const tot = inc.reduce((s, k) => s + val[k], 0);
-      const pct = (k) => (val[k] / tot) * 100;
-      box.innerHTML = `<div class="seg">${Object.keys(B).map((k) => `<button type="button" class="seg-btn" data-b="${k}" aria-pressed="${k === cur}">${k}</button>`).join("")}</div>
-        <div class="bs-bar">${parts.map(([k, n, c]) => `<div class="${inc.includes(k) ? "" : "off"}" style="flex:${ar[k]};background:${c}">${ar[k] > 6 ? n : ""}</div>`).join("")}</div>
-        <div class="bs-leg">${parts.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${fmt(ar[k], 1)} % ar</span>`).join("")}</div>
-        <p class="bs-res">Pada basis <b>${cur}</b>: ${inc.map((k) => `${parts.find((p) => p[0] === k)[1].toLowerCase()} <b class="mono">${fmt(pct(k), 1)} %</b>`).join(" · ")}${cur === "dmmf" ? ` <span class="muted">(bahan mineral ≈ 1,08 × abu + 0,55 × S dikeluarkan; zat terbang dan karbon tetap dinormalkan)</span>` : ""}</p>
-        <p class="small muted">Contoh batubara: TM 28 % ar; IM 15 %, abu 5 %, zat terbang 40 %, karbon tetap 40 % (adb). Perhatikan zat terbang: ${fmt(ar.v, 1)} % ar, 40 % adb, ${fmt((V / (100 - IM)) * 100, 1)} % db, ${fmt((V / (V + F)) * 100, 1)} % daf.</p>`;
-      if (cur === "dmmf") {
-        const fcd = ((F - 0.15 * S) / (100 - (IM + 1.08 * A + 0.55 * S))) * 100;
-        $(".bs-res", box).innerHTML = `Pada basis <b>dmmf</b> (rumus Parr): karbon tetap <b class="mono">${fmt(fcd, 1)} %</b> · zat terbang <b class="mono">${fmt(100 - fcd, 1)} %</b> <span class="muted">(bahan mineral ≈ 1,08 × abu + 0,55 × S dikeluarkan, bukan hanya abu)</span>`;
-      }
+      box.innerHTML = `<div class="seg">${BASES.map(([b]) => `<button type="button" class="seg-btn" data-b="${b}" aria-pressed="${b === cur}">${b}</button>`).join("")}</div>
+        <div class="bv-wrap"><div class="bv-svg">${svg()}</div><div class="bv-side">${table()}</div></div>
+        <details class="more mini"><summary>Arti tiap lapisan</summary><ul class="tight small">
+          <li><b>Air bebas</b>: air yang menempel di permukaan butir; hilang bila sampel diangin-anginkan sampai beratnya tetap.</li>
+          <li><b>Air lembab</b>: air yang masih tertahan di pori sampel kering udara dan baru keluar pada 105–110 °C (IM, ASTM D3173). Di sebagian buku disebut residual moisture; istilah inherent moisture kadang dipakai untuk air bawaan di lapisan (air lapisan), yang sedikit lebih besar dari IM.</li>
+          <li><b>Abu</b>: sisa pembakaran sempurna. Lebih ringan dari bahan mineral aslinya karena sebagian mineral terurai.</li>
+          <li><b>Bahan mineral terbang</b>: bagian mineral yang ikut lepas saat uji zat terbang (air kristal lempung, CO2 dari karbonat, belerang pirit). Bersama abu membentuk bahan mineral ≈ 1,08 × abu + 0,55 × S.</li>
+          <li><b>Zat terbang organik</b> dan <b>karbon tetap</b>: bagian organik murni, yang dinilai pada basis dmmf.</li>
+        </ul></details>`;
     }
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-b]"); if (b) { cur = b.dataset.b; draw(); } });
+    box.addEventListener("keydown", (e) => { const b = e.target.closest("g[data-b]"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); cur = b.dataset.b; draw(); } });
     draw();
   }
 
@@ -539,8 +608,8 @@
     if (lines.length > 2) { lines[1] = lines.slice(1).join(" "); lines.length = 2; if (lines[1].length > max + 2) lines[1] = lines[1].slice(0, max) + "…"; }
     return lines;
   }
-  function drawBagan(k) {
-    const E = D.flows[k];
+  function drawBagan(k, E0, focus) {
+    const E = E0 || D.flows[k];
     const nodes = []; const idx = {};
     E.flat().forEach((n) => { if (!(n in idx)) { idx[n] = nodes.length; nodes.push({ id: n, ins: [], outs: [] }); } });
     E.forEach(([a, b]) => { nodes[idx[a]].outs.push(idx[b]); nodes[idx[b]].ins.push(idx[a]); });
@@ -588,11 +657,11 @@
         return;
       }
       const it = IT[id]; if (!it) return;
-      const ext = it.k !== k, c = CL[it.k];
+      const ext = k ? it.k !== k : false, c = CL[it.k], foc = id === focus;
       const ln = wrap(it.n, 22);
-      boxes += `<g class="bg-node${ext ? " bg-ext" : ""}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="${ext ? "" : `fill:${tint(c.c)};stroke:${c.c}`}"/>${ln.map((t, j) => `<text class="bg-name" x="${x0 + 10}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 10}" y="${y0 + BH - 7}">${esc(it.hs)}</text></g>`;
+      boxes += `<g class="bg-node${ext ? " bg-ext" : ""}${foc ? " bg-focus" : ""}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="${ext ? "" : `fill:${tint(c.c)};stroke:${c.c}`}"/>${ln.map((t, j) => `<text class="bg-name" x="${x0 + 10}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 10}" y="${y0 + BH - 7}">${esc(it.hs)}</text></g>`;
     });
-    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bagan klaster ${esc(CL[k].name)}"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".45"/></marker></defs>${edges}${boxes}</svg>`;
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : "Bagan asal-usul " + esc((IT[focus] || {}).n || "")}"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".45"/></marker></defs>${edges}${boxes}</svg>`;
   }
   function selectCluster(k, quiet) {
     if (!CL[k]) return;
@@ -611,6 +680,91 @@
       <div class="chips-row">${list.map((it) => chip(it.id)).join("")}</div>`;
     linkify($("p", box));
     if (!quiet) requestAnimationFrame(() => box.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  /* =====================================================
+     Fokus produk
+     ===================================================== */
+  const GE = []; Object.entries(D.flows).forEach(([k, list]) => list.forEach(([a, b]) => GE.push({ k, a, b })));
+  const isP = (n) => n[0] === "@";
+  const RECIPE = { benzena: ["benzol"], toluena: ["toluol"], xilena: ["xilol"], naftalena: ["naftalena_kasar"], antrasena: ["antrasena_oil"], kokas_lignit: ["lignit", "gambut"], pasta_elek: ["antrasit_kalsin", "pek"], grafit_art: ["pek_kokas", "pek"] };
+  function lineage(target) {
+    const edges = new Set(), seen = new Set(), q = [{ n: target }];
+    while (q.length) {
+      const cur = q.shift();
+      if (!isP(cur.n)) {
+        if (seen.has(cur.n)) continue; seen.add(cur.n);
+        GE.filter((e) => e.b === cur.n).forEach((e) => {
+          if (isP(e.a)) { const pn = e.a + "|" + e.k; edges.add(pn + ">" + e.b); q.push({ n: e.a, k: e.k, pn, forItem: cur.n }); }
+          else { edges.add(e.a + ">" + e.b); q.push({ n: e.a }); }
+        });
+      } else {
+        const key = cur.pn + "|" + cur.forItem; if (seen.has(key)) continue; seen.add(key);
+        const rec = RECIPE[cur.forItem];
+        GE.filter((e) => e.k === cur.k && e.b === cur.n).filter((e) => isP(e.a) || !rec || rec.includes(e.a)).forEach((e) => {
+          if (isP(e.a)) { const pn = e.a + "|" + e.k; edges.add(pn + ">" + cur.pn); q.push({ n: e.a, k: e.k, pn, forItem: cur.forItem }); }
+          else { edges.add(e.a + ">" + cur.pn); q.push({ n: e.a }); }
+        });
+      }
+    }
+    return [...edges].map((x) => x.split(">"));
+  }
+  function downstream(target) {
+    const out = new Map();
+    GE.filter((e) => e.a === target).forEach((e) => {
+      if (!isP(e.b)) { if (IT[e.b]) out.set(e.b, null); return; }
+      GE.filter((x) => x.k === e.k && x.a === e.b && !isP(x.b)).forEach((x) => { const rec = RECIPE[x.b]; if (!rec || rec.includes(target)) out.set(x.b, procOf(e.b)); });
+    });
+    out.delete(target);
+    return out;
+  }
+  let fkCur = null;
+  function initFokus() {
+    const list = Object.values(IT).sort((a, b) => a.i - b.i);
+    $("#fkList").innerHTML = list.map((it) => `<option value="${esc(it.n)}"></option>`).join("");
+    $("#fkSelect").innerHTML = `<option value="">— pilih produk —</option>` + Object.entries(CL).map(([k, c]) => `<optgroup label="${esc(c.name)}">${list.filter((it) => it.k === k).map((it) => `<option value="${it.id}">${esc(it.n)}</option>`).join("")}</optgroup>`).join("");
+    $("#fkQuick").innerHTML = ["coking", "subbitumen", "briket", "kokas_met", "pek", "benzena", "metanol", "urea", "karbon_aktif", "faba"].map((id) => chip(id).replace('data-item=', 'data-fk=')).join("");
+    $("#fkSelect").addEventListener("change", (e) => { if (e.target.value) location.hash = "fokus/" + e.target.value; });
+    const pickByName = () => { const v = norm($("#fkSearch").value.trim()); const it = list.find((x) => norm(x.n) === v) || (v.length > 2 && list.find((x) => norm(x.n + " " + x.a).includes(v))); if (it) location.hash = "fokus/" + it.id; };
+    $("#fkSearch").addEventListener("change", pickByName);
+    $("#fkSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pickByName(); } });
+    $("#fkQuick").addEventListener("click", (e) => { const b = e.target.closest("[data-fk]"); if (b) location.hash = "fokus/" + b.dataset.fk; });
+    if (!fkCur) selectFokus("coking", true);
+  }
+  function selectFokus(id, quiet) {
+    if (!IT[id]) return;
+    if (!inited.fokus) { inited.fokus = true; initFokus(); }
+    fkCur = id;
+    const it = IT[id], c = CL[it.k];
+    $("#fkSelect").value = id; $("#fkSearch").value = "";
+    const lin = lineage(id), down = downstream(id);
+    // urutan proses dari hulu ke hilir
+    const procNodes = [...new Set(lin.flat().filter(isP))];
+    const depth = {}; const dOf = (n) => { if (depth[n] != null) return depth[n]; depth[n] = 0; const ins = lin.filter(([, b]) => b === n).map(([a]) => a); depth[n] = ins.length ? 1 + Math.max(...ins.map(dOf)) : 0; return depth[n]; };
+    procNodes.sort((a, b) => dOf(a) - dOf(b));
+    const steps = procNodes.map((pn) => { const pk = procOf(pn); const ins = lin.filter(([, b]) => b === pn).map(([a]) => a).filter((a) => !isP(a)); const outs = GE.filter((e) => e.k === pn.split("|")[1] && e.a === pn.split("|")[0] && !isP(e.b)).map((e) => e.b); return { pk, ins, outs }; });
+    const spec = D.specs[id];
+    const chain = hsChain(it.hs);
+    const isCoal = ["antrasit", "coking", "bitumen", "pci", "subbitumen", "batubara_cuci", "coal_dust", "briket"].includes(id);
+    $("#fkOut").innerHTML = `
+      <div class="fk-hero" style="${cvar(it.k)}">
+        <div class="fk-hero-main"><span class="fk-label">${esc(c.name)}</span><h3>${esc(it.n)}</h3>${it.a ? `<p class="muted small">${esc(it.a)}</p>` : ""}<p>${esc(it.d)}</p><p><b>Dipakai untuk:</b> ${esc(it.u)}</p></div>
+        <div class="fk-hero-hs"><span class="fk-label">Kode HS (analisis penyusun)</span><div class="fk-bigcode">${esc(it.hs)}${hsBadge(it.hs)}</div><p class="small">${esc(D.hsDict[chain[chain.length - 1]] || "")}</p><p class="small" style="display:flex;gap:6px;flex-wrap:wrap">${/^\d/.test(it.hs) ? `<a class="btn small" href="#kode/${it.hs.replace(/[–-].*$/, "").trim()}">Kamus HS</a>` : ""}${isCoal ? `<a class="btn small" href="#subpos">Cek subpos</a>` : ""}<a class="btn small" href="#klaster/${it.k}">Pohon industri</a></p></div>
+      </div>
+      <nav class="fk-toc" aria-label="Bagian fokus produk"><a href="#fk-asal">Asal-usul</a><a href="#fk-proses">Proses</a><a href="#fk-mutu">Mutu khas</a><a href="#fk-hs">Kode HS</a><a href="#fk-lanjut">Produk lanjutan</a></nav>
+      <h2 class="h-sec" id="fk-asal">Asal-usul: dari batubara mentah sampai ${esc(it.n)}</h2>
+      ${lin.length ? `<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
+      <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
+      ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
+      <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
+      ${spec ? `<div class="table-wrap plain"><table class="simple-table"><thead><tr><th>Parameter</th><th>Nilai tipikal</th><th>Catatan</th></tr></thead><tbody>${spec.map(([a, b, n]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="small muted">${esc(n)}</td></tr>`).join("")}</tbody></table></div><p class="small muted">Kisaran tipikal untuk belajar, bukan spesifikasi kontrak. Metode ujinya ada di <a href="#ujilab">Uji laboratorium</a>.</p>` : `<p class="muted">Belum ada data mutu khas untuk produk ini. Lihat <a href="#ujilab">Uji laboratorium</a> untuk parameter yang umum diuji.</p>`}
+      <h2 class="h-sec" id="fk-hs">Kode HS dan alasannya</h2>
+      <div class="card">${chain.length ? `<ol class="fk-path">${chain.map((k) => `<li><a class="code-pill" href="#kode/${k}">${k.length === 2 ? "Bab " + k : k}</a> ${esc(D.hsDict[k])}</li>`).join("")}</ol>` : `<p><span class="code-pill">${esc(it.hs)}</span></p>`}
+        <h5>Alasan</h5><p>${esc(it.h)}</p>
+        ${steps.length ? `<h5>Proses yang mengubah pos</h5><ul class="tight small">${steps.map((st) => `<li><b>${esc(PR[st.pk].n)}</b>: ${esc(PR[st.pk].out)}</li>`).join("")}</ul>` : ""}</div>
+      <h2 class="h-sec" id="fk-lanjut">Produk lanjutan</h2>
+      ${down.size ? `<div class="fk-down-list">${[...down].map(([d, pk]) => `<div class="card bb-fk-down"><div class="chips-row">${chip(d)}</div><p class="small">${pk ? `lewat <button type="button" class="link-btn" data-proc="${pk}">${esc(PR[pk].n)}</button> · ` : ""}${esc(IT[d].d)}</p><a class="btn small" href="#fokus/${d}">Fokus ke produk ini →</a></div>`).join("")}</div>` : `<p class="muted">Di situs ini ${esc(it.n)} adalah produk akhir.</p>`}`;
+    if (!quiet) requestAnimationFrame(() => { const o = $("#fkOut"); const r = o.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) o.scrollIntoView({ block: "start" }); });
   }
 
   /* =====================================================
@@ -905,6 +1059,7 @@
   /* =====================================================
      Glosarium
      ===================================================== */
+  window.GLOS_AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   function initGlos() {
     const cats = ["Semua", ...new Set(D.glos.map((g) => g.c))];
     let cat = "Semua", q = "";
@@ -912,8 +1067,11 @@
     function draw() {
       const rows = D.glos.map((g, i) => ({ g, i })).filter(({ g }) => (cat === "Semua" || g.c === cat) && (!q || norm(g.t + " " + g.a.join(" ") + " " + g.d).includes(q))).sort((a, b) => a.g.t.localeCompare(b.g.t, "id"));
       const L = $("#glList");
-      L.innerHTML = rows.length ? `<dl>${rows.map(({ g, i }) => `<div class="gl-i" data-self="g:${i}"><dt>${esc(g.t)}${g.a.length ? `<small>${esc(g.a.join(" · "))}</small>` : ""}<span class="gl-c">${esc(g.c)}</span></dt><dd>${esc(g.d)}</dd></div>`).join("")}</dl>` : `<p class="muted">Tidak ada istilah yang cocok.</p>`;
+      let last = "";
+      const letter = (t) => { const L = norm(t).charAt(0).toUpperCase(); return /[A-Z]/.test(L) ? L : "#"; };
+      L.innerHTML = rows.length ? rows.map(({ g, i }) => { const Lt = letter(g.t); const h = Lt !== last ? `<h3 class="glos-letter no-term" id="gl-${Lt}">${Lt}</h3>` : ""; last = Lt; return h + `<div class="gl-i" data-self="g:${i}"><dt>${esc(g.t)}${g.a.length ? `<small>${esc(g.a.join(" · "))}</small>` : ""}<span class="gl-c">${esc(g.c)}</span></dt><dd>${esc(g.d)}</dd></div>`; }).join("") : `<p class="muted">Tidak ada istilah yang cocok.</p>`;
       $$(".gl-i", L).forEach((el) => { const dd = $("dd", el); dd.dataset.selfTerm = el.dataset.self; linkify(dd); });
+      document.dispatchEvent(new CustomEvent("pagechange", { detail: { id: "glosarium" } }));
     }
     $("#glSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; $$("#glSeg .seg-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
     $("#glQ").addEventListener("input", (e) => { q = norm(e.target.value.trim()); draw(); });
@@ -925,7 +1083,7 @@
      ===================================================== */
   const INIT = {
     mindmap: initMind,
-    pembentukan: initRank,
+    pembentukan: () => { initKarbon(); initRank(); },
     mutu: initBasis,
     pohon: initPohon,
     proses: initProses,
@@ -936,12 +1094,15 @@
     ujilab: initLab,
     konversi: initKonversi,
     latihan: initLatihan,
-    glosarium: initGlos
+    glosarium: initGlos,
+    fokus: initFokus
   };
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     const n = e.target.closest && e.target.closest("g[data-item], g[data-proc]");
     if (n) { e.preventDefault(); n.dataset.item ? openItem(n.dataset.item) : openProc(n.dataset.proc); }
   });
+  watch($("#main")); watch(dBody);
+  window.APP = { show, route, PAGE, ORDER, current: () => current };
   route();
 })();

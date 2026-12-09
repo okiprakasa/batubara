@@ -379,6 +379,53 @@
     ["Catatan Subpos", "subheading note", "HS", "Catatan yang berlaku untuk subpos dalam satu bab. Bab 27 punya catatan subpos tentang antrasit, batubara bitumen, dan benzol/toluol/xilol/naftalena."],
     ["Explanatory Notes", "EN|Catatan Penjelasan", "HS", "Penjelasan resmi WCO tentang cakupan tiap pos HS. Tidak mengikat secara hukum, tetapi rujukan utama tafsir."],
     ["SEN AHTN", "Supplementary Explanatory Notes", "HS", "Catatan penjelasan tambahan ASEAN untuk pos tarif AHTN, misalnya 2701.12.10 coking coal."],
+    ["WCO", "World Customs Organization|Organisasi Kepabeanan Dunia", "HS", "Organisasi yang menyusun dan memelihara HS serta Explanatory Notes-nya."],
+    ["DJBC", "Bea Cukai|Direktorat Jenderal Bea dan Cukai", "HS", "Instansi yang berwenang menetapkan klasifikasi barang impor dan ekspor di Indonesia."],
+    ["Pos tarif", "tariff line|8 digit", "HS", "Kode 8 digit di BTKI (mis. 2701.12.10), perincian nasional/ASEAN di bawah subpos."],
+    ["ASTM", "ASTM International", "Pengujian", "Lembaga standar Amerika yang menerbitkan metode uji batubara seri D (mis. D3175 zat terbang, D5865 nilai kalori)."],
+    ["ISO", "International Organization for Standardization", "Pengujian", "Lembaga standar internasional; metode batubara ada di seri ISO 562, 589, 1171, 1928, 13909, dll."],
+    ["SNI", "Standar Nasional Indonesia", "Pengujian", "Standar nasional Indonesia, misalnya SNI 8438:2017 untuk pengambilan contoh batubara secara mekanis."],
+    ["PER-24/BC/2024", "PER-24", "Sampling", "Peraturan Direktur Jenderal Bea dan Cukai tentang petunjuk teknis pengambilan contoh barang."],
+    ["Kkal/kg", "kcal/kg|kilokalori per kilogram", "Pengujian", "Satuan nilai kalori yang lazim di Indonesia. 1 kkal/kg = 0,0041868 MJ/kg = 1,8 Btu/lb."],
+    ["Btu/lb", "British thermal unit per pound", "Pengujian", "Satuan nilai kalori di standar Amerika (ASTM D388). 1 Btu/lb = 0,5556 kkal/kg."],
+    ["MJ/kg", "megajoule per kilogram", "Pengujian", "Satuan SI untuk nilai kalori. 1 MJ/kg ≈ 238,8 kkal/kg."],
+    ["Mesh", "", "Sampling", "Ukuran ayakan menurut jumlah lubang per inci. Makin besar angkanya, makin halus: 8 mesh ≈ 2,36 mm, 60 mesh ≈ 250 µm."],
+    ["Jaw crusher", "penghancur rahang", "Sampling", "Alat peremuk dengan dua rahang baja yang menjepit dan memecah bongkah batubara."],
+    ["Ball mill", "", "Sampling", "Penggiling berupa tabung berputar berisi bola baja untuk menghaluskan sampel."],
+    ["Muffle furnace", "tanur muffle", "Pengujian", "Tungku listrik tertutup untuk membakar sampel pada suhu terkendali, dipakai untuk uji abu."],
+    ["Desikator", "", "Pengujian", "Wadah kedap berisi pengering tempat sampel didinginkan tanpa menyerap air udara."],
+    ["Stockpile", "timbunan", "Sampling", "Timbunan batubara di tambang, pelabuhan, atau pabrik sebelum diangkut atau dipakai."],
+    ["Tongkang", "barge", "Sampling", "Kapal datar tanpa mesin yang ditarik kapal tunda, pengangkut utama batubara di sungai Kalimantan."],
+    ["Palka", "hold|palka kapal", "Sampling", "Ruang muat di dalam kapal tempat batubara curah disimpan."],
+    ["Belt conveyor", "ban berjalan", "Sampling", "Sabuk berjalan untuk mengangkut batubara; titik terbaik untuk sampling mekanis."],
+    ["Swabakar", "spontaneous combustion|terbakar sendiri", "Mutu", "Batubara terbakar dengan sendirinya karena oksidasi lambat yang menumpuk panas, sering pada batubara peringkat rendah di timbunan."],
+    ["Slagging", "pengerakan abu", "Mutu", "Abu leleh yang menempel di dinding tungku boiler; berisiko bila suhu leleh abu rendah."],
+    ["Fouling", "", "Mutu", "Endapan abu dan garam di pipa penukar panas bagian belakang boiler."],
+    ["PLTU", "pembangkit listrik tenaga uap", "Produk", "Pembangkit yang membakar batubara untuk menguapkan air, memutar turbin, dan menghasilkan listrik."],
+    ["Tanur tinggi", "blast furnace", "Proses", "Tungku tegak pabrik baja tempat bijih besi direduksi kokas menjadi besi kasar."],
+    ["Sinter plant", "pabrik sinter", "Proses", "Unit yang memanggang bijih besi halus menjadi gumpalan berpori sebelum masuk tanur tinggi; memakai coke breeze sebagai bahan bakar."],
+    ["Ferroalloy", "paduan besi", "Produk", "Paduan besi dengan unsur lain (mangan, silikon, nikel) yang dibuat di tungku listrik memakai reduktor karbon."],
+    ["Kupola", "cupola", "Proses", "Tungku tegak pengecoran untuk melebur besi dengan kokas pengecoran."],
+    ["Reduktor", "pereduksi|reduktan", "Kimia", "Bahan yang mengambil oksigen dari bijih logam, misalnya karbon dalam kokas."],
+    ["Katalis", "catalyst", "Kimia", "Zat yang mempercepat reaksi tanpa ikut habis, misalnya Cu/ZnO pada sintesis metanol."],
+    ["Hidrogenasi", "hydrogenation", "Kimia", "Penambahan hidrogen ke molekul, dipakai pada pencairan batubara langsung."],
+    ["Haber-Bosch", "", "Proses", "Proses sintesis amonia dari nitrogen dan hidrogen pada tekanan dan suhu tinggi dengan katalis besi."],
+    ["Water-gas shift", "reaksi pergeseran", "Proses", "Reaksi CO + H2O → CO2 + H2 untuk menambah hidrogen dalam gas sintesis."],
+    ["PSA", "pressure swing adsorption", "Proses", "Pemurnian gas dengan penyerap yang menangkap pengotor pada tekanan tinggi dan melepasnya pada tekanan rendah."],
+    ["LNG", "liquefied natural gas|gas alam cair", "Produk", "Gas alam yang didinginkan hingga ±−162 °C sehingga mencair."],
+    ["Delayed coking", "", "Proses", "Kokasi bertahap dalam drum: bahan berat dipanaskan lalu dibiarkan berubah menjadi kokas."],
+    ["Kokas jarum", "needle coke", "Produk", "Kokas berstruktur seperti jarum dari pek atau minyak berat, bahan utama elektroda grafit."],
+    ["EAF", "electric arc furnace|tungku busur listrik", "Proses", "Tungku peleburan baja memakai busur listrik dari elektroda grafit."],
+    ["Anoda", "anode", "Produk", "Elektroda kutub positif; anoda karbon dipakai di peleburan aluminium, anoda grafit di baterai litium."],
+    ["Pirit", "pyrite|FeS2", "Mutu", "Mineral besi sulfida dalam batubara; sumber belerang pirit dan berubah menjadi oksida besi di abu."],
+    ["Tersier", "zaman Tersier", "Pembentukan", "Periode geologi ±66 sampai 2,6 juta tahun lalu; umur sebagian besar batubara Indonesia."],
+    ["Cekungan", "basin|cekungan sedimen", "Pembentukan", "Daerah rendah di kerak bumi tempat endapan menumpuk; tempat lapisan batubara terbentuk."],
+    ["Metamorfosis", "metamorfisme", "Pembentukan", "Perubahan batuan oleh suhu dan tekanan tinggi tanpa meleleh; pada batubara berujung pada antrasit dan grafit."],
+    ["Selulosa", "cellulose", "Kimia", "Rantai gula penyusun dinding sel tumbuhan; kaya oksigen (C6H10O5)n."],
+    ["Lignin", "", "Kimia", "Senyawa aromatik pengeras kayu; lebih tahan urai dan menjadi bahan utama vitrinit."],
+    ["Air lapisan", "bed moisture|equilibrium moisture|EQM", "Pengujian", "Air bawaan batubara di lapisan aslinya; didekati dengan kadar air kesetimbangan (ASTM D1412). Dipakai untuk basis lembap (mmmf)."],
+    ["Bahan mineral terbang", "volatile mineral matter", "Pengujian", "Bagian bahan mineral yang ikut keluar saat uji zat terbang (air kristal lempung, CO2 karbonat, belerang pirit), sehingga ikut terhitung sebagai zat terbang."],
+    ["Bahan organik", "pure coal|batubara murni", "Pengujian", "Bagian batubara di luar air dan bahan mineral: zat terbang organik ditambah karbon tetap. Inilah yang dinilai pada basis dmmf."],
     ["Pos", "heading", "HS", "Kode 4 digit HS (mis. 27.01)."],
     ["Subpos", "subheading", "HS", "Kode 6 digit HS (mis. 2701.12)."]
   ].map(([t, a, c, d]) => ({ t, a: a ? a.split("|") : [], c, d }));
@@ -406,6 +453,33 @@
     ["Klorin", "D4208", "ISO 587", "% adb", "Korosi boiler."],
     ["CRI / CSR (kokas)", "D5341", "ISO 18894", "%", "Mutu kokas tanur tinggi."]
   ];
+
+  /* ---------------- mutu khas (kisaran tipikal untuk belajar) ----------------
+     [parameter, nilai, catatan] */
+  const specs = {
+    antrasit: [["Zat terbang", "≤ 14 % dmmf (umumnya 3–10 %)", "Catatan Subpos 1"], ["Karbon tetap", "86–98 % dmmf", "ASTM D388"], ["Nilai kalori", "±7.000–8.000 kkal/kg adb", ""], ["Abu", "umumnya 5–15 % adb", ""]],
+    coking: [["Zat terbang", "±18–35 % adb", "bitumen volatil rendah–tinggi"], ["CSN", "6–9", "daya kokas"], ["Abu", "< 10 % adb", ""], ["Belerang total", "< 0,8 % adb", ""], ["Reflektansi vitrinit", "±0,9–1,6 % Ro", ""], ["CSR kokasnya", "> 60", "mutu kokas"]],
+    pci: [["Zat terbang", "±10–20 % (LV) atau 20–35 % (HV)", ""], ["Abu", "< 10 %", ""], ["Belerang total", "< 0,6 %", ""], ["HGI", "> 60", "mudah digiling"]],
+    bitumen: [["Nilai kalori", "±5.800–6.700 kkal/kg GAR", ""], ["Kadar air total", "±8–15 % ar", ""], ["Abu", "±8–15 % adb", ""], ["Belerang total", "< 1 % adb", ""]],
+    subbitumen: [["Nilai kalori", "±3.800–5.500 kkal/kg GAR", ""], ["Kadar air total", "±20–40 % ar", ""], ["Abu", "±3–8 % adb", ""], ["Belerang total", "±0,1–0,8 % adb", ""], ["Zat terbang", "> 14 % dmmf (umumnya 38–45 % adb)", ""]],
+    lignit: [["Kadar air total", "±35–60 % ar", ""], ["Nilai kalori", "< 4.611 kkal/kg mmmf (ASTM)", ""], ["Swabakar", "tinggi", "perlu penanganan timbunan"]],
+    kokas_met: [["Karbon tetap", "±85–90 %", ""], ["Abu", "±9–13 %", ""], ["Zat terbang", "< 1,5 %", ""], ["Belerang total", "< 0,8 %", ""], ["CSR / CRI", "> 60 / < 30", "ASTM D5341"]],
+    semikokas: [["Zat terbang", "±5–15 %", "lebih tinggi dari kokas"], ["Karbon tetap", "±75–85 %", ""]],
+    briket: [["Bentuk", "dipadatkan, ukuran seragam", ""], ["Pengikat", "tetes tebu, pati, pek, atau lempung", ""]],
+    slurry: [["Kadar padatan", "±60–70 % batubara", ""], ["Zat pendispersi", "sedikit (< 1 %)", "agar tetap 27.01"]],
+    benzol: [["Benzena", "> 50 % berat", "Catatan Subpos 3"]],
+    toluol: [["Toluena", "> 50 % berat", "Catatan Subpos 3"]],
+    xilol: [["Xilena", "> 50 % berat", "Catatan Subpos 3"]],
+    naftalena_kasar: [["Naftalena", "> 50 % berat", "Catatan Subpos 3"]],
+    pek: [["Titik lunak", "±85–115 °C (pek pengikat)", ""], ["Karbon tetap (coking value)", "±50–60 %", ""]],
+    karbon_aktif: [["Bilangan iodin", "±800–1.200 mg/g", "daya serap"], ["Luas permukaan", "±500–1.500 m²/g", ""]],
+    carbon_black: [["Ukuran partikel", "±10–100 nm", ""]],
+    metanol: [["Kemurnian", "≥ 99,85 % (grade AA)", ""]],
+    urea: [["Kadar nitrogen", "46 %", ""]],
+    faba: [["SiO2 + Al2O3 + Fe2O3", "≥ 70 % (fly ash kelas F, ASTM C618)", "untuk semen/beton"]],
+    gas_oven: [["Hidrogen", "±55 %", ""], ["Metana", "±25 %", ""], ["Nilai kalori", "±4.200–4.500 kkal/Nm³", ""]],
+    syngas: [["Komponen utama", "CO + H2", "rasio diatur sesuai produk"]]
+  };
 
   /* ---------------- peta pikiran (dari peta pikiran penyusun) ---------------- */
   const mind = ["Batubara: dari pembentukan sampai produk hilir", [
@@ -449,5 +523,5 @@
     ], "hs"]
   ]];
 
-  window.BB = { clusters, items, processes, flows, hsDict, glos, tests, mind };
+  window.BB = { clusters, items, processes, flows, hsDict, glos, tests, mind, specs };
 })();
