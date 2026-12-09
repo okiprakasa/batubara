@@ -451,6 +451,11 @@
      ===================================================== */
   function initMind() {
     const box = $("#mmBox");
+    const fl = $("#mmFlows");
+    if (fl) fl.innerHTML = `<h2 class="h-sec" id="mindmap-bagan">Semua bagan alir</h2>
+      <p>Kelima bagan alir dari Pohon industri dalam satu halaman. Warnanya mengikuti warna standar klaster, sama dengan titik pada label produk. Arahkan kursor ke kotak untuk melihat jalurnya; klik kotak untuk detail.</p>
+      ${clLegend()}
+      ${Object.entries(CL).map(([k, c]) => `<h2 class="h-sec" id="mindmap-bagan-${k}">${esc(c.name)}</h2><p class="small muted">${esc(c.pos)} · <a href="#klaster/${k}">buka di Pohon industri</a></p>${stdLegend(c)}${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(k, null, null, true)}</div>`).join("")}`;
     const ctx = document.createElement("canvas").getContext("2d");
     const tw = (s, d) => { ctx.font = d === 0 ? "600 16px Georgia, serif" : d === 1 ? "650 13px system-ui, sans-serif" : "13px system-ui, sans-serif"; return ctx.measureText(s).width; };
     let uid = 0;
@@ -624,7 +629,7 @@
     if (lines.length > 2) { lines[1] = lines.slice(1).join(" "); lines.length = 2; if (lines[1].length > max + 2) lines[1] = lines[1].slice(0, max) + "…"; }
     return lines;
   }
-  function drawBagan(k, E0, focus) {
+  function drawBagan(k, E0, focus, std) {
     const E = E0 || D.flows[k];
     const nodes = []; const idx = {};
     E.flat().forEach((n) => { if (!(n in idx)) { idx[n] = nodes.length; nodes.push({ id: n, ins: [], outs: [] }); } });
@@ -657,6 +662,17 @@
     const uid = "bg" + (++bagUid);
     let ci = 0;
     const COL = []; cols.flat().forEach((i) => { COL[i] = nodes[i].id.startsWith("!") ? "#8a8f98" : BAG_PAL[ci++ % BAG_PAL.length]; });
+    if (std) {
+      /* warna standar: warna klaster; proses ikut klaster mayoritas hasilnya */
+      const kOf = (i) => { const n = nodes[i].id; return n.startsWith("!") || n.startsWith("@") ? null : (IT[n] || {}).k; };
+      nodes.forEach((n, i) => { const kk = kOf(i); if (kk) COL[i] = CL[kk].c; });
+      nodes.forEach((n, i) => {
+        if (!n.id.startsWith("@")) return;
+        const cnt = {}; [...n.outs, ...n.ins].forEach((j, r) => { const kk = kOf(j); if (kk) cnt[kk] = (cnt[kk] || 0) + (r < n.outs.length ? 10 : 1); });
+        const best = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0] || k;
+        if (best) COL[i] = CL[best].c;
+      });
+    }
     const marks = {};
     let edges = "", boxes = "", defs = "";
     E.forEach(([a, b], e) => {
@@ -689,6 +705,7 @@
   /* sorotan arah saat kursor di atas kotak bagan */
   let bagUid = 0;
   const BAG_PAL = ["#7c3aed", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#059669", "#c026d3", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#db2777", "#b45309", "#0284c7"];
+  const stdLegend = (c) => `<div class="bb-legend"><span><i style="background:${tint(c.c)};border-color:${c.c}"></i>Produk klaster ini</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed"></i>Produk klaster lain (warna klasternya)</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed;border-radius:8px"></i>Proses (warna klaster hasilnya)</span></div>`;
   const HINT0 = "Arahkan kursor (atau tekan Tab) ke sebuah kotak: jalur asal (hulu) dan hasilnya (hilir) menyala, dan garisnya bergerak searah alur.";
   const bagHint = () => `<p class="bg-hint small no-term" aria-live="polite">${HINT0}</p>`;
   function bagHL(svg, n) {
