@@ -672,7 +672,7 @@
         <div class="bv-wrap"><div class="bv-svg">${svg()}</div><div class="bv-side">${table()}</div></div>
         <details class="more mini"><summary>Arti tiap lapisan</summary><ul class="tight small">
           <li><b>Air bebas</b>: air yang menempel di permukaan butir; hilang bila sampel diangin-anginkan sampai beratnya tetap.</li>
-          <li><b>Air lembab</b>: air yang masih tertahan di pori sampel kering udara dan baru keluar pada 105–110 °C (IM, ASTM D3173). Di sebagian buku disebut residual moisture; istilah inherent moisture kadang dipakai untuk air bawaan di lapisan (air lapisan), yang sedikit lebih besar dari IM.</li>
+          <li><b>Air lembab</b>: air yang masih tertahan di pori sampel kering udara dan baru keluar pada 104–110 °C (IM, ASTM D3173). Di sebagian buku disebut residual moisture; istilah inherent moisture kadang dipakai untuk air bawaan di lapisan (air lapisan), yang sedikit lebih besar dari IM.</li>
           <li><b>Abu</b>: sisa pembakaran sempurna. Lebih ringan dari bahan mineral aslinya karena sebagian mineral terurai.</li>
           <li><b>Bahan mineral terbang</b>: bagian mineral yang ikut lepas saat uji zat terbang (air kristal lempung, CO2 dari karbonat, belerang pirit). Bersama abu membentuk bahan mineral ≈ 1,08 × abu + 0,55 × S.</li>
           <li><b>Zat terbang organik</b> dan <b>karbon tetap</b>: bagian organik murni, yang dinilai pada basis dmmf.</li>
@@ -1143,7 +1143,7 @@
     ["Karbon tetap pada analisis proksimat diperoleh dengan…", ["100 − (air + abu + zat terbang)", "Dibakar di muffle furnace", "Bom kalorimeter", "Analisator CHN"], "Karbon tetap dihitung sebagai selisih, bukan diukur langsung."],
     ["Top size adalah…", ["Ukuran ayakan yang diloloskan 95 % massa", "Ukuran partikel rata-rata", "Ukuran ayakan yang diloloskan 50 % massa", "Ukuran bongkah terbesar yang terlihat"], "Top size: ukuran partikel terbesar, setara ayakan yang diloloskan 95 % massa."],
     ["Pada rantai pengambilan contoh, penyimpangan terbesar biasanya terjadi di…", ["Tahap pengambilan inkremen (sampling primer)", "Penimbangan di laboratorium", "Penulisan CoA", "Konversi basis"], "Teori sampling Gy: bias tahap primer bisa sangat besar; karena itu sampling paling menentukan."],
-    ["Subpos coking coal 2701.12.10 berasal dari…", ["Perincian ASEAN (AHTN) di tingkat 8 digit", "HS WCO 6 digit", "Catatan Bab 27", "ASTM D388"], "HS 6 digit hanya membedakan antrasit, bitumen, lainnya; coking coal adalah perincian AHTN."],
+    ["Pos tarif coking coal 2701.12.10 berasal dari…", ["Perincian ASEAN (AHTN) di tingkat 8 digit", "HS WCO 6 digit", "Catatan Bab 27", "ASTM D388"], "HS 6 digit hanya membedakan antrasit, bitumen, lainnya; coking coal adalah perincian AHTN."],
     ["Basis yang dipakai Catatan Subpos Bab 27 untuk zat terbang adalah…", ["Bebas mineral, kering (dmmf)", "As received (ar)", "Air dried (adb)", "Dry ash free (daf)"], "Zat terbang dinilai pada keadaan bebas mineral, kering."],
     ["Abu terbang dan abu dasar (FABA) PLTU masuk pos…", ["26.21", "27.01", "38.24", "68.06"], "Abu dari pembakaran → pos 26.21."],
     ["Metanol yang disintesis dari gas sintesis batubara masuk…", ["2905.11.00", "2705.00.00", "2707.50.00", "2710"], "Senyawa organik murni → Bab 29, metanol 2905.11.00."]
